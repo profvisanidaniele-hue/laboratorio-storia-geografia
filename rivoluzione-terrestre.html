@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rivoluzione e stagioni</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: chiaro, da aula; poche parole, numeri grandi, adatto alla LIM e a DSA.
    IDEA: un planetario da banco: la Terra gira intorno al Sole con l'asse sempre parallelo.
@@ -66,8 +63,15 @@ dd{margin:0;font-weight:700;text-align:right;white-space:nowrap;font-variant-num
 @media(max-width:980px){html,body{height:auto}main{grid-template-columns:minmax(0,1fr)}.fig{flex:none;height:56vh}.city,.chart{flex:none}.mini{flex:none;height:100px}.chart svg{flex:none;height:170px}}
 @media(max-width:600px){.fig{height:360px}.dist{margin-left:0}}
 </style>
+<link rel="icon" href="./assets/icone/laboratorio-192.png" type="image/png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icone/laboratorio-192.png">
+<meta name="theme-color" content="#172e3b">
+<link rel="stylesheet" href="./assets/laboratorio.css">
+<script src="./assets/laboratorio.js" defer></script>
 </head>
 <body>
+<nav class="lab-nav" aria-label="Laboratorio"><a href="./index.html#catalogo">← Torna al laboratorio</a></nav>
 <header class="top">
   <h1>La rivoluzione della Terra e le stagioni</h1>
   <div class="seg" role="group" aria-label="Vista"><button id="vOrb" aria-pressed="true">Orbita</button><button id="vSide" aria-pressed="false">Vista di lato</button></div>
@@ -95,7 +99,7 @@ dd{margin:0;font-weight:700;text-align:right;white-space:nowrap;font-variant-num
       <div class="grow"><label for="range">Data</label><input type="range" id="range" min="1" max="365" step="1"></div>
     </div>
     <div class="controls">
-      <button data-d="79">20 marzo</button><button data-d="172">21 giugno</button><button data-d="266">23 settembre</button><button data-d="355">21 dicembre</button><button id="today">Oggi</button>
+      <button data-d="79">20 marzo</button><button data-d="172">21 giugno</button><button data-d="266">23 settembre</button><button data-d="355">21 dicembre</button><button id="today" title="Nel modello di 365 giorni il 29 febbraio usa la tacca del 28">Oggi</button>
       <span class="spacer"></span><button id="hide" aria-pressed="false">Nascondi i dati</button>
     </div>
   </section>
@@ -130,8 +134,14 @@ const KEYS=[{d:79,t:'20 mar'},{d:172,t:'21 giu'},{d:266,t:'23 set'},{d:355,t:'21
 const REF=[[66.56,'Circolo polare artico'],[23.44,'Tropico del Cancro'],[0,'Equatore'],[-23.44,'Tropico del Capricorno'],[-66.56,'Circolo polare antartico']];
 
 let view='orbit', mode='real', elev=22*D2R, cam;
-const now=new Date();
-const todayDoy=Math.min(365,Math.max(1,Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/864e5)));
+function todayInModel(){
+ const today=new Date();
+ const month=today.getMonth();
+ // Il modello usa 365 giorni. Il 29 febbraio condivide la tacca del 28.
+ const date=month===1?Math.min(today.getDate(),28):today.getDate();
+ return (Date.UTC(YEAR,month,date)-Date.UTC(YEAR,0,0))/864e5;
+}
+const todayDoy=todayInModel();
 let day=todayDoy, playing=false, speed=15, hidden=false, lastD=-1;
 
 const thetaOf=d=>2*Math.PI*(d-355)/365;

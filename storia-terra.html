@@ -39,29 +39,43 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .small{font-size:16px;color:var(--muted)}
 @media(max-width:700px){main{padding:18px}.panel{padding:16px}.timeline-wrap{padding-left:0;padding-right:0}}
 </style>
+<link rel="stylesheet" href="./assets/cronologia.css">
+<script src="./assets/cronologia.js" defer></script>
+<link rel="icon" href="./assets/icone/laboratorio-192.png" type="image/png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icone/laboratorio-192.png">
+<meta name="theme-color" content="#172e3b">
+<link rel="stylesheet" href="./assets/laboratorio.css">
+<script src="./assets/laboratorio.js" defer></script>
 </head>
 <body>
+<nav class="lab-nav" aria-label="Laboratorio"><a href="./index.html#catalogo">← Torna al laboratorio</a></nav>
 <main>
 <h1>Quanto è lunga la storia della Terra?</h1>
 <p class="subtitle">Dove collocheresti la comparsa dell'essere umano?</p>
 
 <section class="panel" id="stage1">
-  <div class="question">5 studenti, 5 ipotesi. Tocca la linea nel punto che scegli.</div>
+  <div class="question">Inserisci fino a cinque ipotesi. Tocca la linea oppure scegli una posizione con il cursore e aggiungila.</div>
   <div class="timeline-wrap" id="clickArea">
-    <div class="timeline" id="timeline"></div>
+    <div class="timeline" id="timeline" aria-hidden="true"></div>
     <div class="end start">Nascita della Terra<br>4,54 miliardi di anni fa</div>
     <div class="end now">Oggi</div>
   </div>
-  <div class="controls">
+  <div class="timeline-controls">
+  <label for="position">Posizione tra la nascita della Terra (0%) e oggi (100%)</label>
+  <input id="position" type="range" min="0" max="1000" value="500">
+  <button type="button" class="secondary" id="position-add">Aggiungi ipotesi</button>
+</div>
+<div class="controls">
     <button class="secondary" id="undo">↶ Annulla ultimo</button>
     <button class="secondary" id="reset">Ricomincia</button>
     <button class="reveal" id="reveal" disabled>Rivela la risposta</button>
   </div>
-  <div class="help" id="counter">Mancano 5 studenti.</div>
+  <div class="help timeline-status" id="counter" role="status">Mancano 5 ipotesi.</div>
 </section>
 
 <section class="panel" id="stage2">
-  <div class="reveal-title">La sorpresa: siamo arrivati tardissimo.</div>
+  <h2 class="reveal-title" id="result-title" tabindex="-1">La sorpresa: siamo arrivati tardissimo.</h2>
   <div class="fact">
     La Terra ha circa <b>4,54 miliardi di anni</b>.<br>
     <i>Homo sapiens</i> compare circa <b>300.000 anni fa</b>.
@@ -85,36 +99,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </section>
 </main>
 
-<script>
-const timeline=document.getElementById('timeline');
-const area=document.getElementById('clickArea');
-const counter=document.getElementById('counter');
-const reveal=document.getElementById('reveal');
-let ticks=[];
 
-function render(){
-  document.querySelectorAll('.tick').forEach(x=>x.remove());
-  ticks.forEach((pct,i)=>{
-    const t=document.createElement('div');
-    t.className='tick'; t.dataset.n=i+1; t.style.left=pct+'%';
-    timeline.appendChild(t);
-  });
-  const left=5-ticks.length;
-  counter.textContent=left>0 ? `Mancano ${left} ${left===1?'studente':'studenti'}.` : 'Tutte le ipotesi sono state inserite. Ora puoi rivelare.';
-  reveal.disabled=ticks.length!==5;
-}
-area.addEventListener('click',e=>{
-  if(ticks.length>=5)return;
-  const r=timeline.getBoundingClientRect();
-  let x=Math.max(r.left,Math.min(e.clientX,r.right));
-  let pct=((x-r.left)/r.width)*100;
-  ticks.push(pct); render();
-});
-document.getElementById('undo').onclick=()=>{ticks.pop();render()};
-document.getElementById('reset').onclick=()=>{ticks=[];render()};
-reveal.onclick=()=>{document.getElementById('stage1').style.display='none';document.getElementById('stage2').style.display='block';window.scrollTo({top:0,behavior:'smooth'})};
-document.getElementById('back').onclick=()=>{document.getElementById('stage2').style.display='none';document.getElementById('stage1').style.display='block';window.scrollTo({top:0,behavior:'smooth'})};
-render();
-</script>
 </body>
 </html>
