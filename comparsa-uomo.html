@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quando compare l'uomo?</title>
+<style>
+:root{--ink:#10233f;--muted:#5b6b7f;--blue:#2563eb;--red:#b91c1c;--orange:#d97706}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(#eef6ff,#f7f3e8);color:var(--ink)}
+main{max-width:1500px;margin:auto;padding:28px 34px 38px}
+h1{font-size:clamp(36px,4.5vw,66px);margin:0 0 8px;text-align:center}
+.subtitle{text-align:center;font-size:clamp(20px,2vw,30px);color:var(--muted);margin:0 0 28px}
+.panel{background:#fffffff2;border:2px solid #d8e1eb;border-radius:22px;padding:26px;box-shadow:0 10px 28px #0001}
+.question{text-align:center;font-size:clamp(23px,2.5vw,36px);font-weight:800;margin-bottom:15px}
+.timeline-wrap{position:relative;padding:55px 12px 92px}
+.timeline{height:20px;border-radius:12px;background:linear-gradient(90deg,#8b5a2b,#d97706,#4d7c0f,#2563eb);position:relative}
+.end{position:absolute;top:30px;font-size:19px;font-weight:800}.start{left:12px}.now{right:12px}
+.tick{position:absolute;top:-22px;width:5px;height:64px;background:#111;transform:translateX(-50%);border-radius:3px}
+.tick:before{content:attr(data-n);position:absolute;top:-36px;left:50%;transform:translateX(-50%);width:38px;height:38px;border-radius:50%;background:#fff;border:3px solid #111;display:grid;place-items:center;font-size:20px;font-weight:900}
+.controls{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+button{font:inherit;font-size:20px;font-weight:800;padding:13px 20px;border:0;border-radius:13px;cursor:pointer}
+.secondary{background:#e5e7eb}.reveal{background:var(--red);color:#fff}.primary{background:var(--blue);color:#fff}button:disabled{opacity:.4}
+.help{text-align:center;color:var(--muted);font-size:18px;margin-top:13px}
+#stage2{display:none}
+.big{font-size:clamp(27px,3vw,48px);font-weight:900;text-align:center;margin:0 0 15px}
+.fact{text-align:center;font-size:clamp(20px,2vw,30px);line-height:1.45}
+.fullbar{height:28px;background:var(--blue);border-radius:14px;margin:34px 16px 14px;position:relative}
+.marker{position:absolute;right:0;top:-8px;width:7px;height:44px;background:var(--red);box-shadow:0 0 0 5px white,0 0 0 8px var(--red)}
+.labels{display:flex;justify-content:space-between;font-size:18px;font-weight:800}
+.measure{margin:28px auto 0;max-width:1100px;background:#fff4d6;border:2px solid #f0c35a;border-radius:18px;padding:20px;text-align:center}
+.measure h2{margin:0 0 12px;font-size:30px}
+.cm{font-size:clamp(22px,2.3vw,34px);font-weight:800;line-height:1.45}
+.ruler{height:56px;margin:22px auto 10px;max-width:900px;border-bottom:5px solid #111;position:relative}
+.ruler:before,.ruler:after{content:"";position:absolute;bottom:-12px;width:4px;height:24px;background:#111}.ruler:before{left:0}.ruler:after{right:0}
+.ruler-label{display:flex;justify-content:space-between;max-width:900px;margin:auto;font-weight:700}
+.zoom{border-top:2px dashed #aab6c5;margin-top:32px;padding-top:24px}
+.zoom h2{text-align:center;font-size:30px;margin:0 0 8px}
+.zoomline{height:28px;background:#dbeafe;border-radius:14px;margin:28px 15px 12px;position:relative}
+.sapiens{position:absolute;right:0;width:6%;height:100%;background:var(--red);border-radius:0 14px 14px 0}
+.bridge{text-align:center;font-size:clamp(22px,2.2vw,32px);font-weight:700;margin:28px auto 0;max-width:1100px;padding:20px;background:#eaf5ff;border-radius:18px}
+.small{text-align:center;color:var(--muted);font-size:16px;margin-top:20px}
+</style></head>
+<body><main>
+<h1>Quando compare l'uomo?</h1>
+<p class="subtitle">Osserva l'intera storia della Terra e fai la tua ipotesi.</p>
+
+<section class="panel" id="stage1">
+<div class="question">5 studenti, 5 ipotesi. Tocca la linea nel punto che scegli.</div>
+<div class="timeline-wrap" id="area">
+ <div class="timeline" id="timeline"></div>
+ <div class="end start">Nascita della Terra</div><div class="end now">Oggi</div>
+</div>
+<div class="controls"><button class="secondary" id="undo">↶ Annulla ultimo</button><button class="secondary" id="reset">Ricomincia</button><button class="reveal" id="reveal" disabled>Rivela</button></div>
+<div class="help" id="counter">Mancano 5 studenti.</div>
+</section>
+
+<section class="panel" id="stage2">
+<div class="big">Siamo arrivati quasi alla fine.</div>
+<div class="fact">Solo adesso scopriamo la scala: la Terra ha circa <b>4,54 miliardi di anni</b>.</div>
+<div class="fullbar" id="fullbar"><div class="marker"></div></div>
+<div class="labels"><span>4,54 miliardi di anni fa</span><span>OGGI</span></div>
+
+<div class="measure">
+<h2>Quanto spazio occupa davvero l'umanità?</h2>
+<div class="cm" id="cmText"></div>
+<div class="ruler"></div><div class="ruler-label"><span>inizio della linea</span><span>oggi</span></div>
+<div class="small" id="widthInfo"></div>
+</div>
+
+<div class="zoom">
+<h2>Zoom sugli ultimi 5 milioni di anni</h2>
+<div class="zoomline"><div class="sapiens"></div></div>
+<div class="labels"><span>5 milioni di anni fa</span><span style="color:#b91c1c"><i>Homo sapiens</i>: ultimi ~300.000 anni</span></div>
+</div>
+
+<div class="bridge">Anche se la storia umana occupa un tratto minuscolo rispetto alla storia della Terra, è così ricca di cambiamenti che per studiarla dobbiamo dividerla in <b>PERIODI</b>.<br>→ <b>PERIODIZZAZIONE</b></div>
+<div class="small">Per precisione: “uomo” può indicare cose diverse. Il genere <i>Homo</i> è attestato da circa 2,8 milioni di anni; <i>Homo sapiens</i> da circa 300.000 anni. Nella linea principale evidenziamo <i>Homo sapiens</i>.</div>
+<div class="controls" style="margin-top:20px"><button class="primary" id="back">← Torna alle ipotesi</button></div>
+</section>
+
+<script>
+const tl=document.getElementById('timeline'), area=document.getElementById('area'), counter=document.getElementById('counter'), reveal=document.getElementById('reveal');
+let ticks=[];
+function render(){document.querySelectorAll('.tick').forEach(x=>x.remove());ticks.forEach((p,i)=>{let t=document.createElement('div');t.className='tick';t.dataset.n=i+1;t.style.left=p+'%';tl.appendChild(t)});let n=5-ticks.length;counter.textContent=n?`Mancano ${n} ${n===1?'studente':'studenti'}.`:'Tutte le ipotesi sono inserite.';reveal.disabled=ticks.length!==5}
+area.onclick=e=>{if(ticks.length>=5)return;let r=tl.getBoundingClientRect(),x=Math.max(r.left,Math.min(e.clientX,r.right));ticks.push((x-r.left)/r.width*100);render()}
+undo.onclick=()=>{ticks.pop();render()};reset.onclick=()=>{ticks=[];render()};
+function updateMeasure(){
+ const bar=document.getElementById('fullbar'); const px=bar.getBoundingClientRect().width;
+ const cssPxPerCm=96/2.54; const cm=px/cssPxPerCm;
+ const sapiens=cm*(300000/4540000000);
+ const homo=cm*(2800000/4540000000);
+ document.getElementById('cmText').innerHTML=
+ `Su questa linea, lunga sullo schermo circa <b>${cm.toFixed(1)} cm</b>:<br>`+
+ `• tutta la storia di <i>Homo sapiens</i> occuperebbe circa <b>${sapiens.toFixed(3)} cm</b> (${(sapiens*10).toFixed(2)} mm);<br>`+
+ `• perfino il genere <i>Homo</i> occuperebbe soltanto circa <b>${homo.toFixed(2)} cm</b> (${(homo*10).toFixed(1)} mm).`;
+ document.getElementById('widthInfo').textContent="La misura è calcolata automaticamente sulla larghezza visualizzata nel browser; per una misura fisica rigorosa sulla LIM, calibra lo zoom del browser con un righello.";
+}
+reveal.onclick=()=>{stage1.style.display='none';stage2.style.display='block';updateMeasure();window.scrollTo({top:0,behavior:'smooth'})}
+back.onclick=()=>{stage2.style.display='none';stage1.style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+window.onresize=()=>{if(stage2.style.display==='block')updateMeasure()};render();
+</script></main></body></html>
