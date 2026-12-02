@@ -44,6 +44,17 @@ globalThis.LAB_CATALOG = [
     "offline": true
   },
   {
+    "file": "laboratorio-terra.html",
+    "title": "Laboratorio della Terra",
+    "description": "Esplora la struttura terrestre, ricostruisci la Pangea e sperimenta i movimenti delle placche alla LIM.",
+    "tag": "Laboratorio guidato · v1.0",
+    "classLevel": "1",
+    "subject": "geografia",
+    "cover": "laboratorio-terra",
+    "hidden": false,
+    "offline": true
+  },
+  {
     "file": "atlante-esplorazioni.html",
     "title": "Atlante delle esplorazioni",
     "description": "Segui i viaggi delle grandi esplorazioni su una carta da portolano e scopri a poco a poco il mondo ignoto.",
