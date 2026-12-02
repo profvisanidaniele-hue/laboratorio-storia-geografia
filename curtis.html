@@ -28,7 +28,7 @@ h1{font:700 19px/1 Silkscreen,monospace;margin:0;color:#ffd75e;white-space:nowra
 .acts{display:flex;gap:6px;margin-left:auto}
 .btn{min-height:34px;padding:4px 12px;border:3px solid;border-color:#8a8a8a #3a3a3a #3a3a3a #8a8a8a;background:#6b6b6b;color:#fff;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer;text-shadow:0 1px 0 #000}
 .btn:hover{background:#7a7a7a}
-.btn.go{background:#3f8b2c;border-color:#7fc96a #1f4a14 #1f4a14 #7fc96a}
+.btn.go{background:#2f7121;border-color:#7fc96a #1f4a14 #1f4a14 #7fc96a}
 .btn[hidden]{display:none}
 button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .world{position:relative;overflow:hidden;background:linear-gradient(#7fbdec,#cde8f8);border-top:3px solid #000;border-bottom:3px solid #000}
@@ -162,9 +162,26 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 .app.immersive{grid-template-columns:1fr!important;grid-template-rows: minmax(0,1fr)!important;height:100dvh!important;min-height:0!important}.app.immersive .top,.app.immersive .hud,.app.immersive #vPanel,.app.immersive #obj{display:none!important}.app.immersive .world{grid-column:1!important;grid-row:1!important}.app.immersive.showObj #obj:not([hidden]){display:block!important;top:53px}.app.immersive.showHud{grid-template-rows:minmax(0,1fr) auto!important}.app.immersive.showHud .hud{display:grid!important;grid-column:1!important;grid-row:2!important}.app.immersive.showHud .hud #vPanel:not([hidden]){display:block!important}.app.immersive[data-mode="verify"].showHud #vPanel{display:block!important;position:absolute;right:0;top:52px;bottom:0;width:min(360px,92vw);z-index:13}
 .eco24{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}.eco24>div{background:#fffaf0;border:1px solid #bfb3a0;padding:4px 8px;line-height:1.2}.eco24 strong{display:block;font-size:15px}.eco24 small{font-size:13px}.eco24 .num{font-size:20px;font-weight:bold}.ecoProgress{font-size:14px;margin:3px 0}.ecoCompare{width:100%;border-collapse:collapse;font-size:15px}.ecoCompare th,.ecoCompare td{padding:7px;border-bottom:1px solid #bfb3a0;text-align:right}.ecoCompare th:first-child,.ecoCompare td:first-child{text-align:left}.ecoCompare th{background:#ded3bd}.ecoFlow{font-weight:bold;padding:10px;background:#fffaf0;border:1px solid #bfb3a0;margin:8px 0}.ecoGuide{font-size:14px;margin:2px 0}.phaseCelebrate{animation:phasePop .75s ease-out}.phaseCelebrate h2::before{content:'✓ ';color:#39783a}@keyframes phasePop{0%{transform:scale(.94);opacity:.45}70%{transform:scale(1.015)}100%{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){.phaseCelebrate{animation:none}}
 @media(max-width:850px){.hud .toast{max-height:none}.hud .cmd[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}.hud .cmd .slot canvas{width:64px;height:46px}.app.immersive.showHud .hud{max-height:48dvh;overflow:auto}.eco24{grid-template-columns:1fr 1fr}.app.immersive #immersiveControls .btn{font-size:12px;padding:4px 6px}}
+
+.btn:focus-visible,#cv:focus-visible,.save-preference input:focus-visible{outline:3px solid #f6d46e;outline-offset:3px}
+#objCollapse{min-width:30px;min-height:30px}
+#map-keyboard{position:absolute;top:8px;left:8px;z-index:6;max-width:min(360px,57%);
+ background:#fffaf0;color:#28221b;border:2px solid #575044;border-radius:6px;padding:5px 8px;pointer-events:none}
+#map-keyboard[hidden]{display:none}
+#map-keyboard p{margin:0;font:600 13px/1.35 system-ui,sans-serif}
+#map-keyboard p+p{margin-top:4px}
+.save-preference{display:block;margin:.5rem 0}
+#clear-session:disabled{opacity:.55}
 </style>
+<link rel="icon" href="./assets/icone/laboratorio-192.png" type="image/png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icone/laboratorio-192.png">
+<meta name="theme-color" content="#172e3b">
+<link rel="stylesheet" href="./assets/laboratorio.css">
+<script src="./assets/laboratorio.js" defer></script>
 </head>
-<body>
+<body class="lab-curtis">
+<nav class="lab-nav" aria-label="Laboratorio"><a href="./index.html#catalogo">← Torna al laboratorio</a></nav>
 <div class="app">
   <div class="top">
     <h1>Il cantiere della curtis</h1>
@@ -179,6 +196,10 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
   </div>
   <div class="vbar" id="vbar"><button class="btn" data-mode="build">1 Costruisci</button><button class="btn" data-mode="observe">2 Osserva</button><button class="btn" data-mode="manage">3 Gestisci</button><button class="btn" data-mode="verify">4 Verifica</button><button class="btn" id="vTop">Vista dall’alto</button><button class="btn" id="vFit">Inquadra</button><button class="btn" id="vImm">Mappa grande</button><button class="btn" id="vPan">Sposta</button><button class="btn" id="vFull">Schermo intero</button><button class="btn" id="vRedo">Ripeti</button><button class="btn" id="vFiles">Partita</button><button class="btn" id="vTeacher">Docente</button><button class="btn" id="vMore" aria-expanded="false">Altro ▾</button></div><div class="world" id="world">
     <div id="immersiveControls" hidden><button class="btn" id="immExit">Esci da mappa grande</button><button class="btn" id="immTools">Comandi</button><button class="btn" id="immObj">Obiettivi</button><button class="btn" id="immGuide">Il prof</button></div><canvas id="cv" tabindex="0" aria-label="Mappa della curtis"></canvas><div id="previewNote" role="status" hidden></div>
+    <div id="map-keyboard" hidden>
+      <p id="map-keys">Frecce per spostarti, Invio per usare la casella, Maiusc+Invio per costruire un singolo elemento, Esc per annullare la selezione.</p>
+      <p id="map-cell" role="status"></p>
+    </div>
     <div class="toast" id="toast" data-i="i" aria-live="polite"><span></span></div>
     <section class="obj" id="obj" aria-live="polite"></section>
     <div id="vInfo" hidden></div><div class="zoom"><button class="btn" id="zin" title="Avvicina (+)">+</button><button class="btn" id="zout" title="Allontana (-)">−</button></div>
@@ -193,7 +214,12 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
   </div>
 </div>
 
-<div class="over" id="ovStart" role="dialog" aria-modal="true" aria-labelledby="startTitle"><div class="dlg"><h2 id="startTitle">Il cantiere della curtis</h2><div class="profguide"><div><strong>IL PROF · GUIDA</strong><p>Iniziate una nuova curtis oppure riprendete il vostro lavoro.</p></div></div><div class="row"><button class="btn go" id="startNew">Nuova curtis</button><button class="btn" id="startResume">Riprendi la partita</button><button class="btn" id="startImport">Importa partita</button></div><p id="startNote">Su un computer condiviso scegliete Nuova curtis.</p></div></div>
+<div class="over" id="ovStart" role="dialog" aria-modal="true" aria-labelledby="startTitle"><div class="dlg"><h2 id="startTitle">Il cantiere della curtis</h2><div class="profguide"><div><strong>IL PROF · GUIDA</strong><p>Iniziate una nuova curtis oppure riprendete il vostro lavoro.</p></div></div><div class="row"><label class="save-preference">
+  <input type="checkbox" id="keep-session"> Salva la partita su questo dispositivo personale
+</label>
+<p class="save-preference">Su un dispositivo condiviso lascia la casella vuota. Usa solo codici fittizi negli elaborati.</p>
+<button type="button" class="btn" id="clear-session">Cancella il salvataggio locale</button>
+<button class="btn go" id="startNew">Nuova curtis</button><button class="btn" id="startResume">Riprendi la partita</button><button class="btn" id="startImport">Importa partita</button></div><p id="startNote" role="status">Su un computer condiviso scegliete Nuova curtis.</p></div></div>
 <div class="over" id="ovHelp" role="dialog" aria-modal="true" aria-labelledby="h1t"><div class="dlg">
   <h2 id="h1t">Costruite la curtis in 4 fasi</h2>
   <ol><li><b>Il recinto del signore</b>: muro di cinta, porta e castello.</li><li><b>La pars dominica</b>: gli edifici del signore e i suoi campi.</li><li><b>La pars massaricia</b>: i mansi e le case dei coloni.</li><li><b>Terre comuni e vie</b>: pascolo, strade e ponte.</li></ol>
@@ -213,7 +239,7 @@ button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid 
 </div></div>
 <div class="over" id="ovSave" role="dialog" aria-modal="true" aria-labelledby="st"><div class="dlg">
   <h2 id="st">Salva la vostra curtis</h2>
-  <label for="nomi">Codice o iniziali della coppia</label><input id="nomi" type="text" autocomplete="off" placeholder="Es. Coppia 03">
+  <label for="nomi">Codice facoltativo della coppia (senza nomi o iniziali)</label><input id="nomi" type="text" autocomplete="off" autocomplete="off" placeholder="Es. Coppia 03">
   <div class="row"><button class="btn go" id="sMake">Crea l'immagine</button><button class="btn" id="sClose">Chiudi</button></div>
   <label for="classId">Classe</label><input id="classId" value="1A" maxlength="20"><p id="smsg"></p><img id="simg" alt="La curtis costruita" hidden>
 </div></div>
@@ -971,7 +997,7 @@ document.getElementById("reset").addEventListener("click", () => { if(!confirm("
 function closeAll() { document.querySelectorAll(".over").forEach(o => {if(o.id!=="ovStart"||sessionReady)o.classList.remove("on");}); }
 document.querySelectorAll(".over").forEach(o => o.addEventListener("click", e => { if (e.target === o) closeAll(); }));
 document.getElementById("help").addEventListener("click", () => document.getElementById("ovHelp").classList.add("on"));
-document.getElementById("hGo").addEventListener("click", () => { closeAll(); try { localStorage.setItem("curtis-v4-help", "1"); } catch (e) {} });
+document.getElementById("hGo").addEventListener("click", () => { closeAll();  });
 document.getElementById("phGo").addEventListener("click", () => { closeAll(); const t = PHASES[Math.min(S.phase, 4) - 1].tools[0]; tool = t; slots(); panel(); });
 document.getElementById("dGo").addEventListener("click", () => { closeAll(); startAgents(); });
 const openSave = () => { closeAll(); document.getElementById("ovSave").classList.add("on"); document.getElementById("nomi").focus(); };
@@ -991,7 +1017,7 @@ function png() {
     g.fillStyle = "#2d5a1e"; g.font = "700 64px Silkscreen, monospace"; g.fillText("La nostra curtis", 40, 82);
     g.fillStyle = "#333"; g.font = "34px 'Atkinson Hyperlegible', Verdana, sans-serif";
     const nm = document.getElementById("nomi").value.trim();
-    g.fillText((nm ? "Nomi: " + nm : "Nomi: ______________________") + "    Classe: " + document.getElementById("classId").value + "", 40, 130);
+    g.fillText((nm ? "Codice: " + nm : "Codice: ______________________") + "    Classe: " + document.getElementById("classId").value + "", 40, 130);
     const O = objectives().flat(), y = top + mh + 60;
     g.font = "700 34px 'Atkinson Hyperlegible', Verdana, sans-serif"; g.fillStyle = "#1d1a16"; g.fillText("Obiettivi", 40, y);
     g.font = "28px 'Atkinson Hyperlegible', Verdana, sans-serif";
@@ -1011,11 +1037,32 @@ document.getElementById("sMake").addEventListener("click", async () => {
   btn.disabled = false;
 });
 
-function saveLocal() { if(!sessionReady)return; try { S.unlockedPhase=unlockedPhase;localStorage.setItem("curtis-v4", JSON.stringify(S)); } catch (e) {} }
-function loadLocal() { try { const v = JSON.parse(localStorage.getItem("curtis-v4") || localStorage.getItem("curtis-v3")); if (validSave(v)) return v; } catch (e) {} return null; }
-const nomi = document.getElementById("nomi");
-nomi.value = "";
-nomi.addEventListener("input", () => { if(!sessionReady)return; try { localStorage.setItem("curtis-v4-nomi", nomi.value); } catch (e) {} });
+const saveKey='storia-geografia:curtis:v4';
+const oldSaveKeys=['curtis-v4','curtis-v3'];
+let keepSession=false;
+function saveLocal(){
+ if(!sessionReady||!keepSession)return;
+ try{
+  S.unlockedPhase=unlockedPhase;
+  localStorage.setItem(saveKey,JSON.stringify(S));
+ }catch{
+  $('startNote').textContent='Salvataggio locale non disponibile. Puoi esportare la partita dal menu Partita.';
+ }
+}
+function loadLocal(){
+ for(const key of [saveKey,...oldSaveKeys]){
+  try{
+   const value=JSON.parse(localStorage.getItem(key));
+   if(validSave(value))return value;
+  }catch{ /* Un salvataggio illeggibile non impedisce di avviare il gioco. */ }
+ }
+ return null;
+}
+function clearLocal(){
+ for(const key of [saveKey,...oldSaveKeys,'curtis-v4-nomi','curtis-v4-help'])localStorage.removeItem(key);
+}
+try{localStorage.removeItem('curtis-v4-nomi');}catch{}
+const nomi=document.getElementById('nomi');
 
 /* UPGRADE */
 let unlockedPhase=1, sessionReady=false, hintCells=[], objCollapsed=false, instantRunning=false;
@@ -1045,7 +1092,7 @@ const areaColor={dom:'#e9b942',mas:'#4c9be8',com:'#6fd65e',links:'#f3e8d0'};
 function highlighted(x,y){return mode==='verify'?quizSelection.has(key(x,y)):layer!=='all'&&area(x,y)===layer;}
 function drawAreas(g,o){if(mode==='build'&&layer==='all')return;for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(!highlighted(x,y))continue;const z=zOf(x,y);poly(g,[P(x,y,z,o),P(x+1,y,z,o),P(x+1,y+1,z,o),P(x,y+1,z,o)],mode==='verify'?'#f4e04d77':areaColor[layer]+'66',mode==='verify'?'#ffed55':areaColor[layer],2);}}
 function topRender(g,w,h,sel=true){const t=Math.min((w-16)/N,(h-16)/N),X=(w-N*t)/2,Y=(h-N*t)/2;g.fillStyle='#d8e9f2';g.fillRect(0,0,w,h);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=cell(x,y),b=bAt(x,y);g.fillStyle=b?b.k==='ponte'?'#946039':b.k==='muro'?'#79776d':b.k==='coloni'?'#b16d3e':'#aa9d82':TERR[c.t].c;g.fillRect(X+x*t,Y+y*t,t,t);g.strokeStyle='#0002';g.lineWidth=.5;g.strokeRect(X+x*t,Y+y*t,t,t);if(sel&&highlighted(x,y)){g.fillStyle='#f8ec6b99';g.fillRect(X+x*t,Y+y*t,t,t);g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(X+x*t,Y+y*t,t,t);}}for(const b of Object.values(S.bld)){if(['muro','ponte'].includes(b.k))continue;g.fillStyle='#171710';g.font=`bold ${Math.max(7,Math.min(14,t*.72))}px sans-serif`;g.textAlign='center';g.fillText(({castello:'Ca',servi:'S',stalle:'St',magazzino:'Ma',mulino:'Mu',forno:'F',frantoio:'Fr',laboratorio:'L',coloni:'C'})[b.k]||'',X+(b.x+b.w/2)*t,Y+(b.y+b.d/2)*t+3);}if(sel)for(const a of agents){g.fillStyle=a.cur?.corvee?'#7d3c98':a.col;g.beginPath();g.arc(X+(a.pos[0]+.5)*t,Y+(a.pos[1]+.5)*t,Math.max(3,t*.25),0,Math.PI*2);g.fill();g.fillStyle='#222';g.font=`bold ${Math.max(8,Math.min(12,t*.65))}px sans-serif`;g.textAlign='center';g.strokeStyle='#fff';g.lineWidth=2;const label=a.cur?.corvee?'C*':a.kind==='servo'?'S':a.kind==='colono'?'C':'T';g.strokeText(label,X+(a.pos[0]+.5)*t,Y+(a.pos[1]+.5)*t-5);g.fillText(label,X+(a.pos[0]+.5)*t,Y+(a.pos[1]+.5)*t-5);}}
-function drawTop(){const g=cv.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);topRender(g,vw,vh);const q=topGeom();if(mode==='verify'&&routePreview.length){g.strokeStyle='#7d3c98';g.lineWidth=4;g.beginPath();routePreview.forEach(([x,y],i)=>{const a=q.x+(x+.5)*q.t,b=q.y+(y+.5)*q.t;i?g.lineTo(a,b):g.moveTo(a,b);});g.stroke();}g.strokeStyle="#d33b25";g.lineWidth=3;for(const [x,y] of hintCells)g.strokeRect(q.x+x*q.t,q.y+y*q.t,q.t,q.t);if(mode==='build'&&(drag||hover)){const a=drag?.a||hover.at,data=previewData(drag?.t||hover.t,a,drag?.b);showPreview(data);for(const {p:[x,y],status} of data.cs){g.fillStyle=({ok:'#29834155',warn:'#c28c2155',bad:'#c0392b55'})[status];g.strokeStyle=({ok:'#298341',warn:'#c28c21',bad:'#c0392b'})[status];g.fillRect(q.x+x*q.t,q.y+y*q.t,q.t,q.t);g.strokeRect(q.x+x*q.t,q.y+y*q.t,q.t,q.t);}}}
+function drawTop(){const g=cv.getContext('2d');g.setTransform(DPR,0,0,DPR,0,0);topRender(g,vw,vh);const q=topGeom();drawKeyboardCell(g,q);if(mode==='verify'&&routePreview.length){g.strokeStyle='#7d3c98';g.lineWidth=4;g.beginPath();routePreview.forEach(([x,y],i)=>{const a=q.x+(x+.5)*q.t,b=q.y+(y+.5)*q.t;i?g.lineTo(a,b):g.moveTo(a,b);});g.stroke();}g.strokeStyle="#d33b25";g.lineWidth=3;for(const [x,y] of hintCells)g.strokeRect(q.x+x*q.t,q.y+y*q.t,q.t,q.t);if(mode==='build'&&(drag||hover)){const a=drag?.a||hover.at,data=previewData(drag?.t||hover.t,a,drag?.b);showPreview(data);for(const {p:[x,y],status} of data.cs){g.fillStyle=({ok:'#29834155',warn:'#c28c2155',bad:'#c0392b55'})[status];g.strokeStyle=({ok:'#298341',warn:'#c28c21',bad:'#c0392b'})[status];g.fillRect(q.x+x*q.t,q.y+y*q.t,q.t,q.t);g.strokeRect(q.x+x*q.t,q.y+y*q.t,q.t,q.t);}}}
 function fit(){if(topView){draw();return;}zi=0;TW=Math.max(8,Math.min((vw-20)/N,(vh-20)/(N/2+MAXZ*.62+1)));cam={x:0,y:N*TW/4-MAXZ*TW*.31};renderCache();draw();drawMini();}
 function setMode(m){if((m==='manage'||m==='verify')&&S.phase<5&&!free){say('Completa prima gli obiettivi di costruzione.','warn');return;}mode=m;hintCells=[];document.querySelector('.hud').classList.remove('styles-open');$('styleToggle').setAttribute('aria-expanded','false');layer='all';hover=null;drag=null;panTouch=false;follow=null;$('vPan').classList.remove('active');document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));document.querySelector('.hud').classList.toggle('nonbuild',m!=='build');$('vPanel').hidden=m==='build';$('vInfo').hidden=true;$('obj').hidden=m!=='build';if(m==='manage'){if(!agents.length||agents.some(a=>a.demo))startAgents();else {working=true;loop();}}else {autoDay=false;working=(m==='build'||m==='observe')&&!ensureEco().active;if(working)startDemo();}if(m==='verify'){topView=true;quizSelection.clear();routePreview=[];order=[];matchDraft={};quizVersion();quizIndex=Math.min(quizIndex,questions.length-1);}layoutMode();updatePanel();draw();drawMini();say(({build:'Costruisci seguendo gli obiettivi della fase.',observe:'Scegli un’area oppure clicca su un edificio o un personaggio per conoscerne la funzione.',manage:'Avvia una giornata oppure scegli una missione. Osserva i lavoratori e le risorse.',verify:'Leggi la consegna, seleziona gli elementi sulla mappa o inserisci la risposta.'})[m]);}
 function inspectAt(t,e){let a=null;if(!topView){const r=cv.getBoundingClientRect(),o=OS();a=agents.find(a=>{const p=P(a.pos[0]+.5,a.pos[1]+.5,.5,o);return Math.hypot(e.clientX-r.left-p[0],e.clientY-r.top-p[1])<16;});}else a=agents.find(a=>Math.hypot(t[0]-a.pos[0],t[1]-a.pos[1])<.8);const b=bAt(...t),c=cell(...t);if(a){modal('Personaggio',`<p>${a.kind==='servo'?'Servo dominico':a.kind==='colono'?'Colono':'Lavoratore addetto al trasporto'}</p><p>Abitazione / base: ${esc(a.homeLabel||'curtis')}. Attività: ${esc(a.cur?.label||'in attesa')}. Destinazione: ${a.cur?.to?.join(', ')||'nessuna'}. ${a.cur?.corvee?'Sta svolgendo una corvée.':''} ${a.cargo?`Trasporta ${esc(a.cargo.name)} (${a.cargo.n}).`:''}</p>${btn('vFollow','Segui personaggio')}`);$('vFollow').onclick=()=>{follow=a;topView=false;closeAll();draw();};return;}const d=b?BUILD[b.k]:TERR[c.t];modal(d.n,`<p>${esc(d.info||'Elemento del paesaggio.')}</p><p>Area: ${esc(({dom:'Pars dominica',mas:'Pars massaricia',com:'Uso comune',links:'Collegamenti',none:'Terreno non assegnato'})[area(...t)])}.</p>${b?`<p>${esc(b.o.forma||'')} · ${esc(MAT[b.o.mat]?.n||'')}</p>`:''}`);}
@@ -1088,15 +1135,15 @@ function quizVersion(){if(S.quizVersion!==3){if(S.answers&&Object.keys(S.answers
 function quizPick(t){const q=questions[quizIndex];if(!['map','route'].includes(q.type))return;const k=key(...t);if(quizSelection.has(k))quizSelection.delete(k);else if(quizSelection.size<q.max)quizSelection.add(k);else say('Hai raggiunto il numero massimo di selezioni. Deseleziona un elemento.','warn');routePreview=[];draw();quizPanel();}
 function quizCheckMap(v){const types=v.map(p=>bAt(...p));if(quizIndex===0){const buildings=types.filter(b=>b&&area(b.x,b.y)==='dom'&&!['muro','ponte'].includes(b.k));return v.length===3&&buildings.length===2&&buildings[0].id!==buildings[1].id&&v.some(p=>!bAt(...p)&&cell(...p).t==='campo');}if(quizIndex===1){const plots=matching(),houses=types.filter(b=>b?.k==='coloni');if(v.length!==4||houses.length!==2||houses[0].id===houses[1].id)return false;const fields=v.filter(p=>!bAt(...p)&&cell(...p).t==='manso');return fields.length===2&&houses.every(h=>plots.some(m=>m.house.id===h.id&&fields.some(p=>m.plot.some(t=>key(...t)===key(...p)))));}if(quizIndex===2)return v.length===2&&v.some(p=>!bAt(...p)&&cell(...p).t==='bosco')&&v.some(p=>!bAt(...p)&&cell(...p).t==='pascolo');return false;}
 function quizRoute(v){routePreview=[];const house=v.length>=2&&bAt(...v[0]),end=v.at(-1);if(!house||house.k!=='coloni'||!end||bAt(...end)||cell(...end).t!=='campo')return false;const start=door(house);if(!start)return false;const waypoints=v.slice(1,-1),kind=p=>{const b=bAt(...p);return b?.k==='ponte'?'ponte':b?.k==='muro'&&b.o.forma==='porta'?'porta':null;};if(waypoints.some(p=>!kind(p)))return false;const points=[start,...waypoints,end],full=[];for(let i=1;i<points.length;i++){const a=path(points[i-1],points[i]);if(!a)return false;full.push(...(i===1?a:a.slice(1)));}for(const k of ['porta','ponte'])if(full.some(p=>kind(p)===k)&&!waypoints.some(p=>kind(p)===k))return false;routePreview=full;return true;}
-function quizStore(value,ok){quizVersion();const old=S.answers[quizIndex];S.answers[quizIndex]={value,ok,attempts:(old?.attempts||0)+1,firstCorrect:old?.firstCorrect??ok,skipped:false};saveLocal();order=[];matchDraft={};if(ok!==true)routePreview=[];quizPanel();draw();if(quizKind==='test'){routePreview=[];draw();say('Risposta registrata. Prosegui con la prossima consegna.');return;}say(ok===null?'Risposta registrata per il docente.':ok?'Risposta corretta. Prosegui con la prossima consegna.':quizIndex===5?'Controlla casa, campo ed eventuali attraversamenti del fiume o del recinto.':'Rileggi la consegna e osserva la mappa. Puoi riprovare.',ok===null?'':ok?'ok':'warn');}
+function quizStore(value,ok){quizVersion();const old=S.answers[quizIndex];S.answers[quizIndex]={value,ok,attempts:(Number(old?.attempts)||0)+1,firstCorrect:old?.firstCorrect??ok,skipped:false};saveLocal();order=[];matchDraft={};if(ok!==true)routePreview=[];quizPanel();draw();if(quizKind==='test'){routePreview=[];draw();say('Risposta registrata. Prosegui con la prossima consegna.');return;}say(ok===null?'Risposta registrata per il docente.':ok?'Risposta corretta. Prosegui con la prossima consegna.':quizIndex===5?'Controlla casa, campo ed eventuali attraversamenti del fiume o del recinto.':'Rileggi la consegna e osserva la mappa. Puoi riprovare.',ok===null?'':ok?'ok':'warn');}
 function quizPanel(){quizVersion();const q=questions[quizIndex],a=S.answers[quizIndex],complete=questions.every((_,i)=>S.answers[i]&&!S.answers[i].skipped),count=questions.filter((_,i)=>S.answers[i]&&!S.answers[i].skipped).length;let h=`<b>${quizKind==='test'?'Verifica autonoma':'Esercitazione guidata'}</b><p class="vsmall">${quizKind==='test'?'Le risposte vengono registrate senza indicare se sono corrette.':'Puoi riprovare dopo il riscontro.'}</p><b>${q.cat} · ${quizIndex+1}/${questions.length}</b><p class="vsmall">Risposte registrate: ${count}/9</p><div class="vquestion">${esc(q.text)}</div>`;
  if(q.type==='map'||q.type==='route')h+=`<details><summary>Legenda degli edifici</summary><p class="vsmall">Ca: castello · S: alloggi dei servi · St: stalle · Ma: magazzino · Mu: mulino · F: forno · Fr: frantoio · L: laboratorio · C: casa dei coloni.</p></details>`;
  if(q.type==='map'||q.type==='route')h+=`<p>Selezioni: ${quizSelection.size}/${q.max}${q.type==='route'?' (2–4 punti)':''}</p><div class="vtools">${btn('qSubmit','Controlla')}${btn('qClear','Azzera selezione')}</div>`;
  else if(q.type==='match'){const options=[...new Set(q.pairs.map(p=>p[1]))].sort();h+=q.pairs.map(([name],i)=>`<div class="qgroup"><label for="qM${i}">${esc(name)}</label><select id="qM${i}"><option value="">Scegli…</option>${options.map(x=>`<option ${matchDraft[i]===x?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('')}</select></div>`).join('')+btn('qSubmit','Controlla associazioni');}
  else if(q.type==='order')h+=`<div class="vtools">${q.opts.map((v,i)=>btn('qO'+i,order.includes(i)?`${order.indexOf(i)+1}. ${v}`:v)).join('')}${btn('qClear','Azzera')}${btn('qSubmit','Controlla')}</div>`;
  else h+=`<textarea class="vanswer" id="qText" placeholder="Scrivi la risposta">${esc(a?.skipped?'':a?.value||'')}</textarea>${btn('qSubmit','Salva risposta')}`;
- h+=`<div class="qstatus">${a?a.skipped?'Da recuperare.':quizKind==='test'?'Risposta registrata.':a.ok===null?'Risposta salvata, da valutare dal docente.':a.ok?'Risposta corretta.':'Non ancora corretta: rileggi e riprova.':'Nessuna risposta salvata.'}${a&&!a.skipped?' · Tentativi: '+a.attempts:''}</div><div class="vtools">${btn('qPrev','Indietro')}${btn('qNext','Avanti')}${btn('qSkip','Salta e recupera')}${btn('qReport','Concludi e stampa')}</div><div class="qnav">${questions.map((_,i)=>`<button class="btn ${i===quizIndex?'current':''} ${S.answers[i]?.skipped?'skipped':S.answers[i]?'complete':''}" id="qN${i}" aria-label="Domanda ${i+1}">${i+1}</button>`).join('')}</div>`;
- $('vPanel').innerHTML=h;if(quizKind==='test'&&$('qSubmit'))$('qSubmit').textContent='Registra risposta';const go=n=>{quizIndex=Math.max(0,Math.min(questions.length-1,n));quizSelection.clear();routePreview=[];order=[];matchDraft={};updatePanel();draw();};$('qPrev').disabled=quizIndex===0;$('qPrev').onclick=()=>go(quizIndex-1);$('qNext').disabled=!a||a.skipped||quizIndex===8;$('qNext').onclick=()=>go(quizIndex+1);$('qSkip').onclick=()=>{if(!a||a.skipped){S.answers[quizIndex]={skipped:true,attempts:a?.attempts||0};saveLocal();}go(quizIndex===8?questions.findIndex((_,i)=>!S.answers[i]||S.answers[i].skipped):quizIndex+1);};$('qReport').disabled=!complete;$('qReport').onclick=()=>{if(quizKind==='test'){if(confirm('Concludere e stampare le risposte?'))report();}else report();};questions.forEach((_,i)=>{$('qN'+i).disabled=i>Math.min(8,Math.max(0,...Object.keys(S.answers).map(Number))+1)&&!S.answers[i]||(!a&&i>quizIndex&&!S.answers[i]);$('qN'+i).onclick=()=>go(i);});
+ h+=`<div class="qstatus">${a?a.skipped?'Da recuperare.':quizKind==='test'?'Risposta registrata.':a.ok===null?'Risposta salvata, da valutare dal docente.':a.ok?'Risposta corretta.':'Non ancora corretta: rileggi e riprova.':'Nessuna risposta salvata.'}${a&&!a.skipped?' · Tentativi: '+(Number(a.attempts)||0):''}</div><div class="vtools">${btn('qPrev','Indietro')}${btn('qNext','Avanti')}${btn('qSkip','Salta e recupera')}${btn('qReport','Concludi e stampa')}</div><div class="qnav">${questions.map((_,i)=>`<button class="btn ${i===quizIndex?'current':''} ${S.answers[i]?.skipped?'skipped':S.answers[i]?'complete':''}" id="qN${i}" aria-label="Domanda ${i+1}">${i+1}</button>`).join('')}</div>`;
+ $('vPanel').innerHTML=h;if(quizKind==='test'&&$('qSubmit'))$('qSubmit').textContent='Registra risposta';const go=n=>{quizIndex=Math.max(0,Math.min(questions.length-1,n));quizSelection.clear();routePreview=[];order=[];matchDraft={};updatePanel();draw();};$('qPrev').disabled=quizIndex===0;$('qPrev').onclick=()=>go(quizIndex-1);$('qNext').disabled=!a||a.skipped||quizIndex===8;$('qNext').onclick=()=>go(quizIndex+1);$('qSkip').onclick=()=>{if(!a||a.skipped){S.answers[quizIndex]={skipped:true,attempts:Number(a?.attempts)||0};saveLocal();}go(quizIndex===8?questions.findIndex((_,i)=>!S.answers[i]||S.answers[i].skipped):quizIndex+1);};$('qReport').disabled=!complete;$('qReport').onclick=()=>{if(quizKind==='test'){if(confirm('Concludere e stampare le risposte?'))report();}else report();};questions.forEach((_,i)=>{$('qN'+i).disabled=i>Math.min(8,Math.max(0,...Object.keys(S.answers).map(Number))+1)&&!S.answers[i]||(!a&&i>quizIndex&&!S.answers[i]);$('qN'+i).onclick=()=>go(i);});
  if(q.type==='match')q.pairs.forEach((_,i)=>$('qM'+i).onchange=e=>{matchDraft[i]=e.target.value;});if(q.type==='order')q.opts.forEach((v,i)=>$('qO'+i).onclick=()=>{if(!order.includes(i))order.push(i);quizPanel();});if($('qClear'))$('qClear').onclick=()=>{order=[];quizSelection.clear();routePreview=[];quizPanel();draw();};$('qSubmit').onclick=()=>{if(q.type==='open'){const v=$('qText').value.trim();if(v)quizStore(v,null);else say('Scrivi una risposta oppure scegli Salta e recupera.','warn');return;}if(q.type==='match'){if(q.pairs.some((_,i)=>!matchDraft[i]))return say('Completa tutte le associazioni.','warn');quizStore(q.pairs.map(([n],i)=>n+': '+matchDraft[i]).join(' / '),q.pairs.every((p,i)=>p[1]===matchDraft[i]));return;}if(q.type==='order'){if(order.length!==4)return say('Completa la sequenza.','warn');quizStore(order.map(i=>q.opts[i]).join(' → '),order.join(',')===q.correct);return;}const v=[...quizSelection].map(xy);if(q.type==='route'&&v.length<2||q.type==='map'&&v.length!==q.max)return say('Completa le selezioni richieste.','warn');const ok=q.type==='route'?quizRoute(v):quizCheckMap(v);if(quizKind==='test')routePreview=[];quizStore(v.map(t=>t.join(',')).join(' / '),ok);};}
 function updatePanel(){if(!$('vPanel')||!S||mode==='build')return;if(mode==='verify'){quizPanel();return;}if(mode==='observe'){$('vPanel').innerHTML=`<b>Leggi la curtis</b><div class="vtools">${[['all','Completa'],['dom','Pars dominica'],['mas','Pars massaricia'],['com','Terre comuni'],['links','Collegamenti']].map(([k,n])=>`<button class="btn ${layer===k?'on':''}" data-layer="${k}">${n}</button>`).join('')}</div><p class="vsmall">Seleziona un’area per evidenziarla. Clicca su un edificio o un personaggio per ispezionarlo. S = servo, C = colono, T = trasportatore.</p>`;document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{layer=b.dataset.layer;updatePanel();draw();});return;}const e=ensureEco();$('vPanel').innerHTML=`<b>Giorno ${e.day} · ${e.active?'in corso':'in pausa'} · ${e.scenario?esc(({corvee:'Corvée',poor:'Cattivo raccolto',mill:'Mulino fermo',bridge:'Ponte danneggiato'})[e.scenario]):'ordinario'}</b><div class="vstats">${Object.entries(e.lord).map(([k,v])=>`<span class="lord">${k} <b>${v}</b></span>`).join('')}${Object.entries(e.families).map(([k,v],i)=>`<span class="family">Famiglia ${i+1}: grano <b>${v.grano}</b></span>`).join('')}</div><div class="vtools">${e.active?btn('vFinish','Mostra il risultato'):btn('vDay','Una giornata')+btn('vFinish','Giornata immediata')}${e.active?btn('vPause',working?'Pausa':'Riprendi'):''}${btn('vSpeed',speed===1?'Velocità ×1':'Velocità ×4')}${btn('vScenario',e.mission?.status==='done'&&!e.mission.reviewed?'Riscontro missione':'Missioni')}</div><details><summary class="vsmall">Registro attività e valori simulati</summary><div class="vlog vsmall">${e.log.slice(0,5).map(esc).join('<br>')}</div><small>Quantità e cadenze illustrative, non dati storici universali.</small></details>`;if($('vDay'))$('vDay').onclick=day;$('vFinish').onclick=()=>finishNow(true);$('vSpeed').onclick=()=>{speed=speed===1?4:1;updatePanel();};if($('vPause'))$('vPause').onclick=()=>{working=!working;if(working)loop();updatePanel();};$('vScenario').onclick=missions;const n=agents.filter(a=>a.kind==='servo').length,div=Math.min(n,+e.allocation||0);const box=document.createElement('div');box.className='management';box.innerHTML=`<label for="allocation">Servi assegnati al bosco</label><select id="allocation" ${e.active?'disabled':''}>${Array.from({length:n+1},(_,i)=>`<option value="${i}" ${div===i?'selected':''}>${i} al bosco / ${n-i} ai campi</option>`).join('')}</select><span>Il lavoro dei coloni segue i loro obblighi.</span>`;$('vPanel').appendChild(box);$('allocation').onchange=ev=>{e.allocation=+ev.target.value;saveLocal();updatePanel();};const d=e.daily||{};const summary=document.createElement('div');summary.className='eco-summary';summary.textContent=`Campi del signore: ${pickCell('campo').length} caselle · Servi ai campi: ${n-div} · Capacità ordinaria: ${Math.min(pickCell('campo').length,(n-div)*6)} unità. Ultima giornata: ${d.worked||0} caselle lavorate; raccolto signore ${d.lordCrop||0}, mansi ${d.mansoCrop||0}, canone ${d.rent||0}. Valori di gioco.`;$('vPanel').insertBefore(summary,$('vPanel').querySelector('.vtools'));} 
 function guide(t){return `<div class="profguide"><div><strong>IL PROF · GUIDA</strong><p>${esc(t)}</p></div></div>`;}
@@ -1113,8 +1160,8 @@ function missionReview(){const e=ensureEco(),m=e.mission;if(!m||m.status!=='done
 
 function validSave(v){if(!v||!Array.isArray(v.g)||v.g.length!==N||!v.bld||!Number.isInteger(v.next)||v.next<1)return false;for(const row of v.g){if(!Array.isArray(row)||row.length!==N)return false;for(const c of row)if(!c||!Object.hasOwn(TERR,c.t)||c.t==='gomma'||![0,1].includes(c.h)||!Number.isInteger(c.b)||c.b<0)return false;}for(const [id,b] of Object.entries(v.bld)){if(!b||String(b.id)!==id||!Object.hasOwn(BUILD,b.k)||!b.o||!Number.isInteger(b.x)||!Number.isInteger(b.y)||!Number.isInteger(b.w)||!Number.isInteger(b.d)||b.w<1||b.d<1||b.w>3||b.d>3||!inMap(b.x,b.y)||!inMap(b.x+b.w-1,b.y+b.d-1)||!BUILD[b.k].forme.includes(b.o.forma)||!Object.hasOwn(MAT,b.o.mat))return false;for(let y=b.y;y<b.y+b.d;y++)for(let x=b.x;x<b.x+b.w;x++)if(v.g[y][x].b!==b.id)return false;}for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=v.g[y][x];if(c.b){const b=v.bld[c.b];if(!b||x<b.x||y<b.y||x>=b.x+b.w||y>=b.y+b.d)return false;}}if(Object.keys(v.bld).some(id=>+id>=v.next))return false;if(v.eco){const e=v.eco;if(!Number.isInteger(e.day)||e.day<0||!e.lord||!e.families||!Array.isArray(e.log)||!['grano','farina','pane','legna','bestiame'].every(k=>Number.isFinite(e.lord[k])&&e.lord[k]>=0)||!Object.values(e.families).every(f=>f&&Number.isFinite(f.grano)&&f.grano>=0))return false;}return true;}
 function downloadBlob(b,name){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
-function report(){quizVersion();const p=$('vPrint'),c=document.createElement('canvas');c.width=640;c.height=640;topRender(c.getContext('2d'),640,640,false);const iso=document.createElement('canvas');iso.width=1200;iso.height=780;const ig=iso.getContext('2d'),tw=35;ig.fillStyle='#d8e9f2';ig.fillRect(0,0,1200,780);renderWorld(ig,{ox:600,oy:150,tw,zs:tw*.62});const e=ensureEco();p.innerHTML=`<h1>La nostra curtis</h1><p>Coppia: ${esc($('nomi').value||'________')} · Classe ${esc($('classId').value)}</p><img src="${iso.toDataURL()}"><h2>Vista dall’alto</h2><img src="${c.toDataURL()}"><p>Legenda: Ca castello; S servi; St stalle; Ma magazzino; Mu mulino; F forno; Fr frantoio; L laboratorio; C casa dei coloni.</p><h2>Obiettivi</h2>${objectives().flat().map(o=>`<p>${o[1]?'✓':'✗'} ${esc(o[0])}</p>`).join('')}<h2>Verifica</h2>${questions.map((q,i)=>{const a=S.answers?.[i];return `<section><b>${q.cat}: ${esc(q.text)}</b><p>${esc(a?.skipped?'Da recuperare':a?.value||'Non svolta')} ${a?(a.ok===null?'(da valutare)':a.ok?'(corretta)':'(da rivedere)'):''}${a&&!a.skipped?' · Tentativi: '+a.attempts:''}</p></section>`;}).join('')}<h2>Missioni</h2>${(e.missionResults||[]).map(r=>`<p>${esc(MISSION[r.key]?.name||r.key)}: ${r.correct?'risposta corretta':'soluzione spiegata'}, tentativi ${r.choices.length}</p>`).join('')}<h2>Simulazione</h2><p>Giornate: ${e.day}</p>${e.log.slice(0,10).map(s=>`<p>${esc(s)}</p>`).join('')}`;window.print();}
-function initV2(){ENC=enclosed();const p=objectives().findIndex(a=>!a.every(x=>x[1]));S.phase=p<0?5:p+1;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('vTop').onclick=()=>{topView=!topView;draw();};$('vFit').onclick=fit;$('vPan').onclick=()=>{panTouch=!panTouch;$('vPan').classList.toggle('active',panTouch);if(panTouch&&topView)topView=false;draw();};$('vFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>say('Schermo intero non disponibile.','warn'));};$('vRedo').onclick=()=>{if(redoStack.length){hist.push(JSON.stringify(S));S=JSON.parse(redoStack.pop());restoreState();}};$('vClose').onclick=closeAll;$('vFiles').onclick=()=>{modal('Salvataggio partita',`<p>Esporta il file JSON per riprendere il lavoro su un altro dispositivo.</p><div class="vtools">${btn('vExport','Esporta JSON')}${btn('vLoad','Importa JSON')}${btn('vReport','Stampa elaborato')}</div>`);$('vExport').onclick=()=>downloadBlob(new Blob([JSON.stringify(S)],{type:'application/json'}),'curtis-partita.json');$('vLoad').onclick=()=>$('vImport').click();$('vReport').onclick=report;};$('vImport').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const v=JSON.parse(await f.text());if(!validSave(v))throw Error();if(sessionReady&&!confirm('Sostituire la partita attuale?'))return;sessionReady=true;S=v;unlockedPhase=Math.min(5,Math.max(1,v.unlockedPhase||v.phase||1));hist=[];redoStack=[];restoreState();closeAll();say('Partita importata.','ok');}catch(e){if(!sessionReady)$('startNote').textContent='File non valido. Scegli un altro file oppure una nuova curtis.';say('File non valido: la partita non è stata modificata.','bad');}finally{$('vImport').value='';}};$('vTeacher').onclick=()=>{modal('Modalità docente',`<div class="vtools">${btn('vFree',free?'Disattiva costruzione libera':'Costruzione libera')}${btn('vEasy',facile?'Testo normale':'Testo ingrandito')}${btn('vQuiet','Ferma animazioni')}${btn('vGuide','Guida')}${btn('vSolutions','Soluzioni attese')}</div><p>La costruzione libera non rende automaticamente corretti gli obiettivi.</p>`);$('vFree').onclick=()=>{free=!free;slots();closeAll();};$('vEasy').onclick=()=>{facile=!facile;document.body.classList.toggle('facile',facile);closeAll();};$('vQuiet').onclick=()=>{working=false;autoDay=false;closeAll();};$('vGuide').onclick=()=>{closeAll();$('ovHelp').classList.add('on');};$('vSolutions').onclick=()=>modal('Soluzioni attese','<p>Dominica: campi ed edifici gestiti dal signore. Massaricia: mansi e case dei coloni. Uso comune: boschi e pascoli. Il magazzino conserva prodotti; campo → magazzino → mulino → forno. La corvée è lavoro dovuto al signore. Valutare le risposte aperte nel contesto del modello.</p>');};$('dGo').addEventListener('click',()=>setMode('manage'));$('vbar').querySelector('[data-mode=build]').classList.add('active');$('work').hidden=true;}
+function report(){quizVersion();const p=$('vPrint'),c=document.createElement('canvas');c.width=640;c.height=640;topRender(c.getContext('2d'),640,640,false);const iso=document.createElement('canvas');iso.width=1200;iso.height=780;const ig=iso.getContext('2d'),tw=35;ig.fillStyle='#d8e9f2';ig.fillRect(0,0,1200,780);renderWorld(ig,{ox:600,oy:150,tw,zs:tw*.62});const e=ensureEco();p.innerHTML=`<h1>La nostra curtis</h1><p>Coppia: ${esc($('nomi').value||'________')} · Classe ${esc($('classId').value)}</p><img src="${iso.toDataURL()}"><h2>Vista dall’alto</h2><img src="${c.toDataURL()}"><p>Legenda: Ca castello; S servi; St stalle; Ma magazzino; Mu mulino; F forno; Fr frantoio; L laboratorio; C casa dei coloni.</p><h2>Obiettivi</h2>${objectives().flat().map(o=>`<p>${o[1]?'✓':'✗'} ${esc(o[0])}</p>`).join('')}<h2>Verifica</h2>${questions.map((q,i)=>{const a=S.answers?.[i];return `<section><b>${q.cat}: ${esc(q.text)}</b><p>${esc(a?.skipped?'Da recuperare':a?.value||'Non svolta')} ${a?(a.ok===null?'(da valutare)':a.ok?'(corretta)':'(da rivedere)'):''}${a&&!a.skipped?' · Tentativi: '+(Number(a.attempts)||0):''}</p></section>`;}).join('')}<h2>Missioni</h2>${(e.missionResults||[]).map(r=>`<p>${esc(MISSION[r.key]?.name||r.key)}: ${r.correct?'risposta corretta':'soluzione spiegata'}, tentativi ${r.choices.length}</p>`).join('')}<h2>Simulazione</h2><p>Giornate: ${e.day}</p>${e.log.slice(0,10).map(s=>`<p>${esc(s)}</p>`).join('')}`;window.print();}
+function initV2(){ENC=enclosed();const p=objectives().findIndex(a=>!a.every(x=>x[1]));S.phase=p<0?5:p+1;document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$('vTop').onclick=()=>{topView=!topView;draw();};$('vFit').onclick=fit;$('vPan').onclick=()=>{panTouch=!panTouch;$('vPan').classList.toggle('active',panTouch);if(panTouch&&topView)topView=false;draw();};$('vFull').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>say('Schermo intero non disponibile.','warn'));};$('vRedo').onclick=()=>{if(redoStack.length){hist.push(JSON.stringify(S));S=JSON.parse(redoStack.pop());restoreState();}};$('vClose').onclick=closeAll;$('vFiles').onclick=()=>{modal('Salvataggio partita',`<p>Esporta il file JSON per riprendere il lavoro su un altro dispositivo.</p><div class="vtools">${btn('vExport','Esporta senza risposte di verifica')}${btn('vExportAnswers','Esporta con risposte di verifica')}${btn('vLoad','Importa JSON')}${btn('vReport','Stampa elaborato')}${btn('vClear','Cancella il salvataggio locale')}</div><p>I file restano sul dispositivo. Usa soltanto codici fittizi e condividili con il docente tramite i canali della scuola.</p>`);$('vExport').onclick=()=>exportSession(false);$('vExportAnswers').onclick=()=>exportSession(true);$('vClear').onclick=deleteSavedSession;$('vLoad').onclick=()=>$('vImport').click();$('vReport').onclick=report;};$('vImport').onchange=async e=>{try{const f=e.target.files[0];if(!f||f.size>2000000)throw Error();const v=JSON.parse(await f.text());if(!validSave(v))throw Error();if(sessionReady&&!confirm('Sostituire la partita attuale?'))return;keepSession=sessionReady?keepSession:$('keep-session').checked;sessionReady=true;nomi.value='';S=v;unlockedPhase=Math.min(5,Math.max(1,v.unlockedPhase||v.phase||1));hist=[];redoStack=[];restoreState();closeAll();saveLocal();say('Partita importata.','ok');}catch(e){if(!sessionReady)$('startNote').textContent='File non valido. Scegli un altro file oppure una nuova curtis.';say('File non valido: la partita non è stata modificata.','bad');}finally{$('vImport').value='';}};$('vTeacher').onclick=()=>{modal('Modalità docente',`<div class="vtools">${btn('vFree',free?'Disattiva costruzione libera':'Costruzione libera')}${btn('vEasy',facile?'Testo normale':'Testo ingrandito')}${btn('vQuiet','Ferma animazioni')}${btn('vGuide','Guida')}${btn('vSolutions','Soluzioni attese')}</div><p>La costruzione libera non rende automaticamente corretti gli obiettivi.</p>`);$('vFree').onclick=()=>{free=!free;slots();closeAll();};$('vEasy').onclick=()=>{facile=!facile;document.body.classList.toggle('facile',facile);closeAll();};$('vQuiet').onclick=()=>{working=false;autoDay=false;closeAll();};$('vGuide').onclick=()=>{closeAll();$('ovHelp').classList.add('on');};$('vSolutions').onclick=()=>modal('Soluzioni attese','<p>Dominica: campi ed edifici gestiti dal signore. Massaricia: mansi e case dei coloni. Uso comune: boschi e pascoli. Il magazzino conserva prodotti; campo → magazzino → mulino → forno. La corvée è lavoro dovuto al signore. Valutare le risposte aperte nel contesto del modello.</p>');};$('dGo').addEventListener('click',()=>setMode('manage'));$('vbar').querySelector('[data-mode=build]').classList.add('active');$('work').hidden=true;}
 
 function layoutMode(){const app=document.querySelector('.app'),hud=document.querySelector('.hud'),p=$('vPanel');app.dataset.mode=mode;if(mode==='verify')app.appendChild(p);else hud.appendChild(p);requestAnimationFrame(layout);}
 function startDemo(){if(S.eco?.active)return;const B=Object.values(S.bld),people=[];for(const b of B.filter(b=>['castello','servi','coloni'].includes(b.k))){const h=door(b);if(!h)continue;const a=agent(b.k==='coloni'?'colono':b.k==='servi'?'servo':'trasporto',h,BUILD[b.k].n);a.demo=true;const plots=b.k==='coloni'?matching().find(v=>v.house.id===b.id)?.plot||[]:b.k==='servi'?pickCell('campo'):[];const candidates=plots.length?plots:adj.map(([dx,dy])=>[h[0]+dx,h[1]+dy]).filter(p=>walkable(...p));const dest=candidates.find(p=>path(h,p));a.demoDest=dest||h;a.route=path(h,a.demoDest)||[h];a.ri=0;a.cur={label:plots.length?'Lavora nei campi (dimostrazione)':'Si sposta nella curtis (dimostrazione)',wait:0};people.push(a);}agents=people;working=true;if(agents.length)loop();}
@@ -1126,10 +1173,10 @@ let recGuideOn=false, quizKind='practice', baselineBusy=false, guideHistory24=[]
 const app24=document.querySelector('.app');
 function celebrate(el){const d=el.querySelector('.dlg');d.classList.remove('phaseCelebrate');void d.offsetWidth;d.classList.add('phaseCelebrate');}
 function showFullGuide(){modal('Il prof · Guida',`<div class="profguide"><div><strong>MESSAGGIO</strong><p>${$('toast').querySelector('span').innerHTML}</p></div></div>${guideHistory24.length>1?`<details><summary>Messaggi precedenti</summary>${guideHistory24.slice(0,-1).reverse().map(t=>`<p>${t}</p>`).join('')}</details>`:''}`);}
-function toggleImm(on){app24.classList.toggle('immersive',on);app24.classList.remove('showHud','showObj');$('immersiveControls').hidden=!on;$('vImm').setAttribute('aria-pressed',String(on));$('immObj').hidden=mode!=='build';requestAnimationFrame(layout);}
+function toggleImm(on){document.body.classList.toggle('lab-immersive',on);app24.classList.toggle('immersive',on);app24.classList.remove('showHud','showObj');$('immersiveControls').hidden=!on;$('vImm').setAttribute('aria-pressed',String(on));$('immObj').hidden=mode!=='build';requestAnimationFrame(layout);}
 function missionCount(){return new Set((ensureEco().missionResults||[]).map(r=>r.key).filter(k=>Object.hasOwn(MISSION,k))).size;}
 const oldMode24=setMode;
-setMode=function(m){if(m!=='verify'){toggleImm(false);return oldMode24(m);}if(S.phase<5&&!free)return oldMode24(m);if(ensureEco().active)return say('Concludi prima la giornata in corso.','warn');const n=missionCount();modal('Ripasso e verifica',guide('La scheda cartacea è la verifica principale. Puoi usare il ripasso digitale per esercitarti. Per la verifica autonoma completa prima le quattro missioni.')+`<p>Missioni concluse: <b>${n}/4</b></p><div class="vtools">${btn('qPractice','Esercitazione guidata')}${btn('qAssessment','Verifica autonoma')}${btn('qMissions','Vai alle missioni')}</div>`);$('qAssessment').disabled=n<4;$('qPractice').onclick=()=>enterQuiz('practice');$('qAssessment').onclick=()=>enterQuiz('test');$('qMissions').onclick=()=>{closeAll();oldMode24('manage');missions();};};
+setMode=function(m){keyboardStart=null;if(m!=='verify'){toggleImm(false);return oldMode24(m);}if(S.phase<5&&!free)return oldMode24(m);if(ensureEco().active)return say('Concludi prima la giornata in corso.','warn');const n=missionCount();modal('Ripasso e verifica',guide('La scheda cartacea è la verifica principale. Puoi usare il ripasso digitale per esercitarti. Per la verifica autonoma completa prima le quattro missioni.')+`<p>Missioni concluse: <b>${n}/4</b></p><div class="vtools">${btn('qPractice','Esercitazione guidata')}${btn('qAssessment','Verifica autonoma')}${btn('qMissions','Vai alle missioni')}</div>`);$('qAssessment').disabled=n<4;$('qPractice').onclick=()=>enterQuiz('practice');$('qAssessment').onclick=()=>enterQuiz('test');$('qMissions').onclick=()=>{closeAll();oldMode24('manage');missions();};};
 function enterQuiz(kind){quizVersion();const prev=S.quizKind||'practice';if(prev!==kind){S[prev==='test'?'testAnswers':'practiceAnswers']=clone(S.answers||{});S.answers=clone(S[kind==='test'?'testAnswers':'practiceAnswers']||{});}S.quizKind=kind;quizKind=kind;quizIndex=0;closeAll();toggleImm(false);oldMode24('verify');saveLocal();}
 const oldDraw24=draw;
 draw=function(){oldDraw24();if(!cache||!cam||mode!=='build'||S.phase!==1||!recGuideOn)return;const g=cv.getContext('2d');g.save();g.setTransform(DPR,0,0,DPR,0,0);g.strokeStyle='#fff9bf';g.lineWidth=3;g.setLineDash([6,4]);const x=5,y=8,w=9;if(topView){const q=topGeom();g.strokeRect(q.x+x*q.t,q.y+y*q.t,w*q.t,w*q.t);}else{const o=OS();poly(g,[[x,y],[x+w,y],[x+w,y+w],[x,y+w]].map(([a,b])=>P(a,b,0.5,o)),null,'#fff9bf',3);}g.restore();};
@@ -1146,7 +1193,112 @@ const rawReview24=missionReview;
 missionReview=function(){rawReview24();const m=missionState();if(!m||m.status!=='done'||!$('vModal').classList.contains('on'))return;const result=$('vBody').querySelector('.mresult');if(!result)return;const el=document.createElement('div');const after={daily:m.daily,lord:m.after,families:m.familyAfter};el.innerHTML=m.reference?`<h3>Confronta le due giornate</h3><p>Stessa curtis e stesse scorte di partenza.</p>${compareTable24(m.reference,after,'Ordinaria','Missione')}<small>Unità di gioco; il raccolto dipende dalla superficie e dai lavoratori disponibili.</small>`:'<p>Confronto con una giornata ordinaria non disponibile per questa partita.</p>';result.before(el);};
 
 S = fresh();
-const savedAtStart=loadLocal();
+let savedAtStart=loadLocal();
+function exportSession(includeAnswers){
+ const exported=clone(S);
+ if(!includeAnswers){
+  for(const key of ['answers','previousAnswers','practiceAnswers','testAnswers'])delete exported[key];
+ }
+ downloadBlob(new Blob([JSON.stringify(exported)],{type:'application/json'}),'curtis-partita.json');
+}
+
+function deleteSavedSession(){
+ if(!confirm('Eliminare la partita salvata su questo browser? La partita aperta resterà disponibile fino alla chiusura.'))return;
+ try{
+  clearLocal();
+  savedAtStart=null;
+  keepSession=false;
+  $('keep-session').checked=false;
+  $('startResume').disabled=true;
+  $('clear-session').disabled=true;
+  $('startNote').textContent='Salvataggio locale cancellato.';
+  if(sessionReady){
+   closeAll();
+   say('Salvataggio locale cancellato. La partita aperta è disponibile fino alla chiusura.');
+  }else $('startNew').focus();
+ }catch{
+  if(sessionReady)say('Non è stato possibile cancellare il salvataggio.','bad');
+  else $('startNote').textContent='Non è stato possibile cancellare il salvataggio.';
+ }
+}
+
+let keyboardMap=false, keyboardCell=[16,16], keyboardStart=null;
+const keyboardButton=document.createElement('button');
+keyboardButton.type='button';
+keyboardButton.className='btn';
+keyboardButton.id='vKeyboard';
+keyboardButton.textContent='Comandi mappa da tastiera';
+keyboardButton.setAttribute('aria-pressed','false');
+$('moreMenu').append(keyboardButton);
+
+function drawKeyboardCell(context, geometry){
+ if(!keyboardMap)return;
+ const [x,y]=keyboardCell;
+ context.save();
+ context.strokeStyle='#fff';
+ context.lineWidth=5;
+ context.strokeRect(geometry.x+x*geometry.t,geometry.y+y*geometry.t,geometry.t,geometry.t);
+ context.strokeStyle='#17120e';
+ context.lineWidth=2;
+ context.strokeRect(geometry.x+x*geometry.t,geometry.y+y*geometry.t,geometry.t,geometry.t);
+ if(keyboardStart){
+  context.fillStyle='#ffcb34';
+  context.fillRect(geometry.x+keyboardStart[0]*geometry.t+2,geometry.y+keyboardStart[1]*geometry.t+2,geometry.t-4,geometry.t-4);
+ }
+ context.restore();
+}
+
+function describeKeyboardCell(){
+ const [x,y]=keyboardCell;
+ const building=bAt(x,y);
+ const terrain=cell(x,y);
+ const description=building?BUILD[building.k].n:TERR[terrain.t].n;
+ const selection=keyboardStart?' Punto di partenza: colonna '+(keyboardStart[0]+1)+', riga '+(keyboardStart[1]+1)+'.':'';
+ $('map-cell').textContent='Colonna '+(x+1)+', riga '+(y+1)+'. '+description+(terrain.h?', altura.':'.')+selection;
+}
+keyboardButton.addEventListener('click',()=>{
+ keyboardMap=!keyboardMap;
+ keyboardStart=null;
+ keyboardButton.setAttribute('aria-pressed',String(keyboardMap));
+ $('map-keyboard').hidden=!keyboardMap;
+ if(keyboardMap){
+  topView=true;
+  cv.setAttribute('aria-describedby','map-keys map-cell');
+  describeKeyboardCell();
+  cv.focus();
+ }else{
+  cv.removeAttribute('aria-describedby');
+  $('vMore').focus();
+ }
+ draw();
+});
+cv.addEventListener('keydown',event=>{
+ if(!keyboardMap || event.altKey || event.ctrlKey || event.metaKey)return;
+ const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+ if(!Object.hasOwn(directions,event.key) && !['Enter','Escape'].includes(event.key))return;
+ event.preventDefault();
+ event.stopPropagation();
+ topView=true;
+ if(Object.hasOwn(directions,event.key)){
+  keyboardCell=keyboardCell.map((value,index)=>Math.max(0,Math.min(N-1,value+directions[event.key][index])));
+ }else if(event.key==='Escape'){
+  keyboardStart=null;
+ }else if(mode==='verify'){
+  quizPick(keyboardCell);
+ }else if(mode!=='build'){
+  inspectAt(keyboardCell,event);
+ }else if(free||S.phase>4||phaseOf(tool)<=Math.min(Math.max(S.phase,unlockedPhase),4)){
+  const lineTool=LINE.includes(tool)||(tool==='muro'&&opts.muro.forma!=='porta');
+  if(lineTool&&!event.shiftKey&&!keyboardStart)keyboardStart=[...keyboardCell];
+  else{
+   apply(tool,event.shiftKey?keyboardCell:keyboardStart||keyboardCell,keyboardCell);
+   keyboardStart=null;
+  }
+ }
+ describeKeyboardCell();
+ draw();
+});
+
 initV2();
 $('vImm').onclick=()=>toggleImm(true);$('immExit').onclick=()=>toggleImm(false);$('immTools').onclick=()=>{app24.classList.toggle('showHud');requestAnimationFrame(layout);};$('immObj').onclick=()=>{app24.classList.toggle('showObj');};$('immGuide').onclick=showFullGuide;$('toast').tabIndex=0;$('toast').setAttribute('role','button');$('toast').setAttribute('aria-label','Apri il messaggio completo del professore');$('toast').onclick=showFullGuide;$('toast').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();showFullGuide();}};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&app24.classList.contains('immersive')&&!document.querySelector('.over.on'))toggleImm(false);});
 const hud=document.querySelector('.hud'),menu=$('moreMenu');document.querySelector('.top').appendChild($('vbar'));hud.insertBefore($('toast'),hud.querySelector('.sel'));for(const id of ['vPan','vFull','vRedo','vFiles','vTeacher'])menu.appendChild($(id));
@@ -1155,9 +1307,47 @@ $('styleToggle').onclick=()=>{const open=hud.classList.toggle('styles-open');$('
 // Startup dialog cannot be dismissed until the user chooses a session.
 $('ovStart').addEventListener('click',e=>{if(!sessionReady&&e.target===$('ovStart'))$('ovStart').classList.add('on');});
 document.addEventListener('keydown',e=>{if(!sessionReady&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();}},true);
-function beginSession(v){guideHistory24=[];recGuideOn=false;quizKind=v?.quizKind||'practice';quizIndex=0;quizSelection.clear();routePreview=[];order=[];matchDraft={};sessionReady=true;S=v||fresh();unlockedPhase=Math.min(5,Math.max(1,S.unlockedPhase||S.phase||1));hintCells=[];hist=[];redoStack=[];doneShown=S.phase>4;ENC=enclosed();nomi.value='';if(v){try{nomi.value=localStorage.getItem('curtis-v4-nomi')||'';}catch(e){}}else{try{localStorage.removeItem('curtis-v4-nomi');}catch(e){}}closeAll();restoreState();closeAll();saveLocal();if(!v)say('Fase 1: trascinate il muro per creare un recinto. Lasciate spazio per gli edifici e per i passaggi.');else say('Partita ripresa.');layout();}
-$('startNew').onclick=()=>{if(savedAtStart&&!confirm('Iniziare una nuova curtis? Il salvataggio locale precedente sarà sostituito.'))return;beginSession(null);};$('startResume').disabled=!savedAtStart;$('startResume').onclick=()=>beginSession(savedAtStart);$('startImport').onclick=()=>$('vImport').click();
+function beginSession(v){keepSession=$('keep-session').checked;guideHistory24=[];recGuideOn=false;quizKind=v?.quizKind||'practice';quizIndex=0;quizSelection.clear();routePreview=[];order=[];matchDraft={};sessionReady=true;S=v||fresh();unlockedPhase=Math.min(5,Math.max(1,S.unlockedPhase||S.phase||1));hintCells=[];hist=[];redoStack=[];doneShown=S.phase>4;ENC=enclosed();nomi.value='';closeAll();restoreState();closeAll();saveLocal();if(!v)say('Fase 1: trascinate il muro per creare un recinto. Lasciate spazio per gli edifici e per i passaggi.');else say('Partita ripresa.');layout();}
+$('startNew').onclick=()=>{if(savedAtStart&&$('keep-session').checked&&!confirm('Sostituire il salvataggio precedente con una nuova curtis?'))return;beginSession(null);};$('startResume').disabled=!savedAtStart;$('startResume').onclick=()=>beginSession(savedAtStart);$('startImport').onclick=()=>$('vImport').click();
 doneShown=false;ENC=enclosed();slots();panel();renderObj();say('Scegli una nuova curtis o riprendi il tuo lavoro.');layout();$('ovStart').classList.add('on');$('startNew').focus();
+$('clear-session').disabled=!savedAtStart;
+$('clear-session').onclick=deleteSavedSession;
+let lastOutsideFocus=$('vMore');
+let currentDialog=null;
+document.addEventListener('focusin',event=>{
+ if(!event.target.closest('.over'))lastOutsideFocus=event.target;
+});
+function activeDialog(){
+ return [...document.querySelectorAll('.over.on')].at(-1)||null;
+}
+function updateDialogs(){
+ const dialog=activeDialog();
+ if(dialog===currentDialog)return;
+ app24.inert=Boolean(dialog);
+ const navigation=document.querySelector('.lab-nav');
+ if(navigation)navigation.inert=Boolean(dialog);
+ if(dialog&&!dialog.contains(document.activeElement)){
+  dialog.querySelector('button:not(:disabled),input:not(:disabled)')?.focus();
+ }
+ if(!dialog&&currentDialog){
+  const returnTo=lastOutsideFocus?.getClientRects().length?lastOutsideFocus:$('vMore');
+  returnTo.focus();
+ }
+ currentDialog=dialog;
+}
+new MutationObserver(updateDialogs).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+document.addEventListener('keydown',event=>{
+ const dialog=activeDialog();
+ if(!dialog)return;
+ if(event.key==='Escape'&&sessionReady){event.preventDefault();closeAll();return;}
+ if(event.key!=='Tab')return;
+ const controls=[...dialog.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],summary')]
+  .filter(node=>node.getClientRects().length);
+ const next=event.shiftKey?controls.at(-1):controls[0];
+ const boundary=event.shiftKey?controls[0]:controls.at(-1);
+ if(document.activeElement===boundary){event.preventDefault();next?.focus();}
+});
+updateDialogs();
 
 
 }

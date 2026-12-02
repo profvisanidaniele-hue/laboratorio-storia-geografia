@@ -1,0 +1,35 @@
+.lab-nav {
+  box-sizing: border-box;
+  min-height: 44px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem 1rem;
+  padding: .2rem clamp(.75rem, 3vw, 1.5rem);
+  background: #172e3b;
+  color: #fff;
+  font: 600 .95rem/1.35 system-ui, sans-serif;
+}
+.lab-nav a { display: inline-flex; align-items: center; min-height: 38px; color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+.lab-nav button {
+  min-height: 38px;
+  padding: .25rem .65rem;
+  background: #fff;
+  color: #172e3b;
+  border: 1px solid #fff;
+  border-radius: .35rem;
+  font: inherit;
+}
+.lab-nav :focus-visible { outline: 3px solid #f6d46e; outline-offset: 3px; }
+.lab-nav button[hidden] { display: none; }
+.lab-nav .lab-status { flex: 1; text-align: end; }
+.lab-nav .lab-status:empty { display: none; }
+@media (max-width: 550px) { .lab-nav .lab-status { flex-basis: 100%; text-align: start; } }
+@media (min-width: 851px) {
+  body.lab-curtis { display: flex; flex-direction: column; }
+  body.lab-curtis .app { height: auto; flex: 1 1 0; }
+}
+body.lab-curtis.lab-immersive .lab-nav { display: none; }
+@media print { .lab-nav, [data-print] { display: none !important; } }

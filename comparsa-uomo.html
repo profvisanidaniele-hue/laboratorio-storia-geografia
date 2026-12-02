@@ -38,23 +38,37 @@ button{font:inherit;font-size:20px;font-weight:800;padding:13px 20px;border:0;bo
 .sapiens{position:absolute;right:0;width:6%;height:100%;background:var(--red);border-radius:0 14px 14px 0}
 .bridge{text-align:center;font-size:clamp(22px,2.2vw,32px);font-weight:700;margin:28px auto 0;max-width:1100px;padding:20px;background:#eaf5ff;border-radius:18px}
 .small{text-align:center;color:var(--muted);font-size:16px;margin-top:20px}
-</style></head>
-<body><main>
+</style><link rel="stylesheet" href="./assets/cronologia.css">
+<script src="./assets/cronologia.js" defer></script>
+<link rel="icon" href="./assets/icone/laboratorio-192.png" type="image/png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icone/laboratorio-192.png">
+<meta name="theme-color" content="#172e3b">
+<link rel="stylesheet" href="./assets/laboratorio.css">
+<script src="./assets/laboratorio.js" defer></script>
+</head>
+<body>
+<nav class="lab-nav" aria-label="Laboratorio"><a href="./index.html#catalogo">← Torna al laboratorio</a></nav><main>
 <h1>Quando compare l'uomo?</h1>
 <p class="subtitle">Osserva l'intera storia della Terra e fai la tua ipotesi.</p>
 
 <section class="panel" id="stage1">
-<div class="question">5 studenti, 5 ipotesi. Tocca la linea nel punto che scegli.</div>
+<div class="question">Inserisci fino a cinque ipotesi. Tocca la linea oppure scegli una posizione con il cursore e aggiungila.</div>
 <div class="timeline-wrap" id="area">
- <div class="timeline" id="timeline"></div>
+ <div class="timeline" id="timeline" aria-hidden="true"></div>
  <div class="end start">Nascita della Terra</div><div class="end now">Oggi</div>
 </div>
+<div class="timeline-controls">
+  <label for="position">Posizione tra la nascita della Terra (0%) e oggi (100%)</label>
+  <input id="position" type="range" min="0" max="1000" value="500">
+  <button type="button" class="secondary" id="position-add">Aggiungi ipotesi</button>
+</div>
 <div class="controls"><button class="secondary" id="undo">↶ Annulla ultimo</button><button class="secondary" id="reset">Ricomincia</button><button class="reveal" id="reveal" disabled>Rivela</button></div>
-<div class="help" id="counter">Mancano 5 studenti.</div>
+<div class="help timeline-status" id="counter" role="status">Mancano 5 ipotesi.</div>
 </section>
 
 <section class="panel" id="stage2">
-<div class="big">Siamo arrivati quasi alla fine.</div>
+<h2 class="big" id="result-title" tabindex="-1">Siamo arrivati quasi alla fine.</h2>
 <div class="fact">Solo adesso scopriamo la scala: la Terra ha circa <b>4,54 miliardi di anni</b>.</div>
 <div class="fullbar" id="fullbar"><div class="marker"></div></div>
 <div class="labels"><span>4,54 miliardi di anni fa</span><span>OGGI</span></div>
@@ -78,11 +92,6 @@ button{font:inherit;font-size:20px;font-weight:800;padding:13px 20px;border:0;bo
 </section>
 
 <script>
-const tl=document.getElementById('timeline'), area=document.getElementById('area'), counter=document.getElementById('counter'), reveal=document.getElementById('reveal');
-let ticks=[];
-function render(){document.querySelectorAll('.tick').forEach(x=>x.remove());ticks.forEach((p,i)=>{let t=document.createElement('div');t.className='tick';t.dataset.n=i+1;t.style.left=p+'%';tl.appendChild(t)});let n=5-ticks.length;counter.textContent=n?`Mancano ${n} ${n===1?'studente':'studenti'}.`:'Tutte le ipotesi sono inserite.';reveal.disabled=ticks.length!==5}
-area.onclick=e=>{if(ticks.length>=5)return;let r=tl.getBoundingClientRect(),x=Math.max(r.left,Math.min(e.clientX,r.right));ticks.push((x-r.left)/r.width*100);render()}
-undo.onclick=()=>{ticks.pop();render()};reset.onclick=()=>{ticks=[];render()};
 function updateMeasure(){
  const bar=document.getElementById('fullbar'); const px=bar.getBoundingClientRect().width;
  const cssPxPerCm=96/2.54; const cm=px/cssPxPerCm;
@@ -94,7 +103,8 @@ function updateMeasure(){
  `• perfino il genere <i>Homo</i> occuperebbe soltanto circa <b>${homo.toFixed(2)} cm</b> (${(homo*10).toFixed(1)} mm).`;
  document.getElementById('widthInfo').textContent="La misura è calcolata automaticamente sulla larghezza visualizzata nel browser; per una misura fisica rigorosa sulla LIM, calibra lo zoom del browser con un righello.";
 }
-reveal.onclick=()=>{stage1.style.display='none';stage2.style.display='block';updateMeasure();window.scrollTo({top:0,behavior:'smooth'})}
-back.onclick=()=>{stage2.style.display='none';stage1.style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
-window.onresize=()=>{if(stage2.style.display==='block')updateMeasure()};render();
+document.addEventListener('timeline:reveal', updateMeasure);
+window.addEventListener('resize', () => {
+  if (document.getElementById('stage2').style.display === 'block') updateMeasure();
+});
 </script></main></body></html>

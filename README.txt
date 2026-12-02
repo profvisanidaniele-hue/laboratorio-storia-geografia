@@ -1,23 +1,52 @@
 LABORATORIO DI STORIA E GEOGRAFIA
 
-APERTURA LOCALE
-Estrai lo ZIP in una cartella. Apri index.html con Chrome, Edge o Firefox.
-Mantieni insieme index.html, assets e attivita. Le attività si aprono in una nuova scheda.
+APERTURA
+Il sito GitHub Pages si trova in /laboratorio-storia-geografia/.
+Per consultare una copia scaricata, conserva la struttura delle cartelle e apri
+index.html oppure avvia il server locale.
 
-PUBBLICAZIONE SU GITHUB PAGES
-1. Accedi a GitHub e crea un repository pubblico dedicato (es. laboratorio-storia-geografia).
-2. Estrai lo ZIP e carica il suo contenuto nella radice del nuovo repository, non la cartella contenitore.
-3. In Settings > Pages scegli Deploy from a branch, main, / (root), poi Save.
-4. Quando GitHub mostra il link pubblicato, aprilo e prova tutte le attività dal browser scolastico.
+  python3 scripts/serve.py
+  http://127.0.0.1:3000/laboratorio-storia-geografia/
 
-ALTERNATIVA: CLOUDFLARE PAGES
-In Workers & Pages crea un progetto Pages con Direct Upload, carica lo ZIP e pubblica.
+Il server locale riproduce i percorsi relativi e permette di verificare la PWA.
+Su Safari iOS apri il sito e usa Condividi → Aggiungi alla schermata Home.
+Negli altri browser usa il comando Installa se disponibile. Dal catalogo puoi
+vedere le attività pronte per l’uso offline e applicare gli aggiornamenti.
+Le presentazioni Gamma e gli allegati del Risorgimento richiedono Internet.
+Scarica i PDF prima di una lezione senza rete.
 
-AGGIORNAMENTI
-Sostituisci i file esistenti in attivita mantenendo il nome (es. curtis.html), oppure aggiungi un nuovo file HTML e la relativa scheda in index.html. Ripubblica mantenendo lo stesso progetto.
+AGGIUNGERE O AGGIORNARE UN’ATTIVITÀ
+1. Apri Gestione docente. Compila titolo, descrizione, classe e materia.
+2. Allega l’HTML per una nuova attività. Per un aggiornamento conserva il nome
+   esistente. Usa percorsi relativi per le eventuali risorse.
+3. Salva catalogo.js e gli HTML nella stessa cartella vuota. Il pannello offre
+   anche i download singoli. Aggiungi le risorse locali richieste dagli HTML.
+4. Carica i file insieme in un nuovo ramo GitHub. Apri una pull request e
+   verifica i controlli prima della pubblicazione.
+5. Dopo il rilascio verifica il link diretto, il catalogo e un dispositivo d’aula.
 
-PRIVACY
-Prima di pubblicare su un hosting pubblico, verifica diritti sulle immagini e sui materiali, assenza di dati personali degli studenti e autorizzazioni della scuola. Non includere strumenti di valutazione riservati. I progressi delle attività non vengono sincronizzati centralmente. Su PC condivisi usa i salvataggi secondo le istruzioni del docente.
+Il catalogo è definito in catalogo.js. Una voce nascosta resta raggiungibile
+tramite link diretto. Dopo il collaudo offline puoi impostare offline a true,
+includere le dipendenze in sw.js e aggiornare la versione della cache.
 
-CONTENUTI INIZIALI
-Quattro file originali: Curtis 2.4, Restaurazione/Risorgimento, storia della Terra e comparsa dell'uomo. Il catalogo è espandibile. Le sezioni senza file sono lasciate vuote. La versione 2.5 non era disponibile; i file dell'atlante di Spagna non erano esportabili durante la preparazione.
+VERIFICHE
+Dal repository, con Python 3.10 o successivo:
+
+  python3 -B -m unittest discover -s tests -p test_catalogo.py -v
+  python3 -m pip install -r requirements-test.txt
+  python3 -m playwright install chromium
+  python3 -B -m unittest discover -s tests -v
+
+Per includere i controlli axe-core installa axe-core 4.10.3 in una cartella per
+strumenti di test e imposta LAB_AXE_SCRIPT al percorso di axe.min.js.
+GitHub Actions esegue tutte le prove sulle pull request. Gli schermi e il tocco
+delle prove automatiche sono simulati in Chromium. Verifica a parte i dispositivi
+scolastici e le tecnologie assistive usate in classe.
+
+RISERVATEZZA
+Il laboratorio è pubblico. Usa uno spazio scolastico autenticato per materiali
+docente riservati e per la condivisione degli elaborati. Controlla contenuti,
+metadati e diritti prima della pubblicazione.
+Nella Curtis il salvataggio sul browser è facoltativo. Su dispositivi condivisi
+lascia disattivata l’opzione e usa Cancella il salvataggio locale a fine turno.
+Gli eventuali file esportati restano nella cartella dei download del dispositivo.

@@ -1,0 +1,33 @@
+.timeline-wrap {
+  padding: 92px 12px 64px;
+  cursor: crosshair;
+}
+.timeline-wrap .end {
+  top: 0;
+  max-width: 62%;
+  font-size: clamp(.85rem, 3.8vw, 1.1rem);
+}
+.timeline-wrap .now { text-align: right; }
+.timeline-controls {
+  display: grid;
+  gap: .6rem;
+  max-width: 34rem;
+  margin: 0 auto 1rem;
+  text-align: left;
+}
+.timeline-controls input { width: 100%; min-height: 32px; }
+.timeline-controls label { font-weight: 700; }
+.timeline-controls button { justify-self: start; }
+.timeline-wrap .timeline::after {
+  content: "";
+  position: absolute;
+  left: var(--cursor, 50%);
+  top: 0;
+  height: 100%;
+  border-left: 3px dashed white;
+  filter: drop-shadow(0 0 2px #151515);
+  pointer-events: none;
+}
+.timeline-wrap .tick { pointer-events: none; }
+.timeline-status { min-height: 1.4em; }
+#stage2 > h2:first-child { margin-top: 0; }
