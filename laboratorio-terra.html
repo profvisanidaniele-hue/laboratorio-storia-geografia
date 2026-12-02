@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tre esperimenti guidati per esplorare il Sistema Terra, la deriva dei continenti e la tettonica delle placche.">
+  <meta name="theme-color" content="#101e2b">
+  <title>Laboratorio della Terra</title>
+  <link rel="icon" href="./assets/icone/laboratorio-192.png">
+  <link rel="stylesheet" href="./assets/laboratorio.css">
+  <link rel="stylesheet" href="./assets/terra/terra.css">
+  <script defer src="./assets/laboratorio.js"></script>
+  <script type="module" src="./assets/terra/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lezione">Vai alla lezione</a>
+  <header class="masthead">
+    <nav class="lab-nav" aria-label="Laboratorio">
+      <a href="./index.html#catalogo">Torna al laboratorio</a>
+      <span>Geografia · Prima media</span>
+    </nav>
+    <nav id="strumenti" class="toolbar" aria-label="Strumenti docente" hidden>
+      <button id="menu" data-action="home">Menu moduli</button>
+      <div id="viste" class="control-row">
+        <button id="esperimento" data-view="lab">Esperimento</button>
+        <button id="domande" data-view="questions">Domande guida</button>
+        <button id="quaderno" data-view="notes">Quaderno</button>
+        <button id="manuale" data-view="book">Manuale</button>
+      </div>
+      <button id="didascalie" data-action="captions" aria-pressed="true">Didascalie</button>
+      <button id="schermo" data-action="fullscreen" aria-pressed="false">Schermo intero</button>
+    </nav>
+  </header>
+  <main id="lezione" tabindex="-1">
+    <div id="schermata"></div>
+    <noscript>Attiva JavaScript per utilizzare i modelli interattivi.</noscript>
+  </main>
+  <footer>
+    <span>Laboratorio della Terra · v1.0</span>
+    <button id="guida" data-action="teacher">Guida docente</button>
+    <button id="fonti" data-action="credits">Fonti</button>
+  </footer>
+  <div id="scheda-stampa"></div>
+  <div id="avviso" class="sr-only" role="status"></div>
+</body>
+</html>

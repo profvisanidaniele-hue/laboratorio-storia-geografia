@@ -1,7 +1,7 @@
 /* Cambia la versione quando cambia il contenuto distribuito offline. */
 importScripts('./catalogo.js');
 
-const release = '1';
+const release = '2';
 const base = new URL('./', self.location);
 const cachePrefix = 'laboratorio-storia-geografia:' + base.pathname + ':';
 const offlineActivities = self.LAB_CATALOG.filter(activity => activity.offline && !activity.hidden)
@@ -16,7 +16,22 @@ const coreAssets = [
   'assets/icone/laboratorio-192.png', 'assets/icone/laboratorio-512.png',
   'assets/icone/laboratorio-maskable-512.png',
 ];
-const allow = new Set([...coreAssets, ...offlineActivities]);
+const earthAssets = [
+  'assets/terra/app.js', 'assets/terra/credits.js', 'assets/terra/geo.js',
+  'assets/terra/m01.js', 'assets/terra/m02.js',
+  'assets/terra/m03.js', 'assets/terra/media/ande.webp',
+  'assets/terra/media/blue-marble.webp', 'assets/terra/media/glossopteris.webp',
+  'assets/terra/media/himalaya.webp', 'assets/terra/media/islanda.webp',
+  'assets/terra/media/mesosaurus.webp', 'assets/terra/media/moraine.webp',
+  'assets/terra/media/paleo-0.webp', 'assets/terra/media/paleo-150.webp',
+  'assets/terra/media/paleo-200.webp', 'assets/terra/media/paleo-250.webp',
+  'assets/terra/media/paleo-65.webp', 'assets/terra/media/rocce.webp',
+  'assets/terra/media/san-andreas.webp', 'assets/terra/media/terra.webp',
+  'assets/terra/media/wegener.webp', 'assets/terra/puzzle.js',
+  'assets/terra/terra.css', 'assets/terra/ui.js',
+];
+const allow = new Set([...coreAssets, ...offlineActivities,
+  ...(offlineActivities.includes('laboratorio-terra.html') ? earthAssets : [])]);
 const urlFor = path => new URL(path, base).href;
 
 self.addEventListener('install', event => {
