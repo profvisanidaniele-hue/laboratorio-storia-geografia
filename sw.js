@@ -1,7 +1,7 @@
 /* Cambia la versione quando cambia il contenuto distribuito offline. */
 importScripts('./catalogo.js');
 
-const release = '2';
+const release = '3';
 const base = new URL('./', self.location);
 const cachePrefix = 'laboratorio-storia-geografia:' + base.pathname + ':';
 const offlineActivities = self.LAB_CATALOG.filter(activity => activity.offline && !activity.hidden)
