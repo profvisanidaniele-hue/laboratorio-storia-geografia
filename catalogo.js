@@ -77,6 +77,17 @@ globalThis.LAB_CATALOG = [
     "offline": true
   },
   {
+    "file": "atlante-francia.html",
+    "title": "Atlante geografico: la Francia fisica",
+    "description": "Memorizza rilievi, pianure, fiumi, mari e altri elementi fisici della Francia con un percorso a fasi.",
+    "tag": "Atlante interattivo",
+    "classLevel": "2",
+    "subject": "geografia",
+    "cover": "atlante-francia",
+    "hidden": false,
+    "offline": true
+  },
+  {
     "file": "risorgimento.html",
     "title": "Dalla Restaurazione all’Unità d’Italia",
     "description": "Ripercorri la Restaurazione, i moti rivoluzionari e il Risorgimento italiano.",
