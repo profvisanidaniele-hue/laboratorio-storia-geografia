@@ -38,6 +38,51 @@
     }
   }
 
+  // Attività composte da molti file: non si possono scaricare come HTML unico.
+  const onlineOnly = new Set(['laboratorio-terra.html']);
+
+  // Crea una copia autonoma: stili e script locali vengono inseriti nel file.
+  async function standalone(file) {
+    const base = new URL('./', location.href);
+    const read = async path => {
+      const response = await fetch(new URL(path, base));
+      if (!response.ok) throw new Error(path);
+      return response.text();
+    };
+    let html = await read(file);
+    html = html.replace(/<nav class="lab-nav"[\s\S]*?<\/nav>/, '')
+      .replace(/<link [^>]*rel="(?:icon|manifest|apple-touch-icon)"[^>]*>\s*/g, '')
+      .replace(/<script src="\.\/assets\/laboratorio\.js"[^>]*><\/script>\s*/, '');
+    for (const [tag, path] of [...html.matchAll(/<link rel="stylesheet" href="\.\/([^"]+\.css)"[^>]*>/g)]) {
+      const css = await read(path);
+      html = html.replace(tag, () => '<style>' + css + '</style>');
+    }
+    const scripts = ["document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>print()));"];
+    for (const [tag, path] of [...html.matchAll(/<script src="\.\/([^"]+\.js)"[^>]*><\/script>/g)]) {
+      scripts.push((await read(path)).replace(/<\/script/gi, '<\\/script'));
+      html = html.replace(tag, '');
+    }
+    html = html.replaceAll('./assets/', new URL('assets/', base).href);
+    const end = html.lastIndexOf('</body>');
+    return html.slice(0, end) + scripts.map(code => '<script>' + code + '</script>').join('\n') + html.slice(end);
+  }
+
+  async function download(file) {
+    try {
+      const url = URL.createObjectURL(new Blob([await standalone(file)], {type: 'text/html'}));
+      const link = element('a');
+      link.href = url;
+      link.download = file;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      feedback.textContent = 'File scaricato: ' + file;
+    } catch {
+      feedback.textContent = 'Download non riuscito. Controlla la connessione e riprova.';
+    }
+  }
+
   function card(activity) {
     const article = element('article', 'activity');
     const illustration = element('div', 'illustration');
@@ -58,6 +103,13 @@
       }
     });
     actions.append(open, share);
+    if (!onlineOnly.has(activity.file)) {
+      const save = element('button', 'share-link download', 'Scarica');
+      save.type = 'button';
+      save.setAttribute('aria-label', 'Scarica: ' + activity.title);
+      save.addEventListener('click', () => download(activity.file));
+      actions.append(save);
+    }
     body.append(element('span', 'tag', activity.tag), element('h4', '', activity.title), element('p', '', activity.description), actions);
     article.append(illustration, body);
     return article;
